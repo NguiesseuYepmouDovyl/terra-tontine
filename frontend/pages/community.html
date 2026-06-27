@@ -1,0 +1,197 @@
+<!-- Espace Vie Communautaire - Terra Tontine -->
+<!DOCTYPE html>
+
+<html class="light" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Terra Tontine — Vie Communautaire</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,200..900;1,7..72,200..900&amp;family=Nunito+Sans:ital,opsz,wght@0,6..12,200..1000;1,6..12,200..1000&amp;display=swap" rel="stylesheet"/>
+<!-- Icons -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="../assets/css/tailwind.css"/>
+<style>
+        body { font-family: 'Nunito Sans', sans-serif; }
+        h1, h2, h3, .font-headline { font-family: 'Literata', serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .scroll-hide::-webkit-scrollbar { display: none; }
+        .glass-card {
+            background: rgba(250, 246, 240, 0.7);
+            backdrop-filter: blur(8px);
+        }
+    </style>
+<link rel="stylesheet" href="../assets/css/theme.css"/>
+<script>(function(){try{if(localStorage.getItem('terra_theme')==='dark')document.documentElement.classList.add('dark');}catch(e){}})();</script>
+</head>
+<body class="bg-background text-on-background min-h-screen">
+<!-- SideNavBar -->
+<terra-sidebar active="community"></terra-sidebar>
+<!-- Main Content Area -->
+<main class="ml-64 min-h-screen">
+<!-- TopAppBar -->
+<header class="fixed top-0 right-0 w-[calc(100%-16rem)] h-16 bg-surface/80 backdrop-blur-md flex justify-between items-center px-8 z-40 shadow-sm">
+<div class="flex items-center bg-surface-container-high px-4 py-1.5 rounded-full w-96">
+<span translate="no" class="material-symbols-outlined text-on-surface-variant mr-2">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-sm w-full placeholder:text-on-surface-variant/60" placeholder="Rechercher un PV, une décision..." type="text"/>
+</div>
+<div class="flex items-center gap-4">
+<button class="hover:bg-surface-container-high rounded-full p-2 transition-colors relative">
+<span translate="no" class="material-symbols-outlined text-primary">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<button class="hover:bg-surface-container-high rounded-full p-2 transition-colors">
+<span translate="no" class="material-symbols-outlined text-primary">history</span>
+</button>
+<div class="h-8 w-8 rounded-full overflow-hidden border border-primary/20">
+<img data-bind="userAvatar" class="w-full h-full object-cover" data-alt="A warm, professional portrait of a community member in a bright, naturally lit indoor setting. The individual has a friendly expression, suggesting trustworthiness and openness. Soft earthy tones and a blurred background of a modern community center enhance the organic and rooted warmth aesthetic of the Terra brand." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDVAiNPI8xHYQ8pk3c7vn121bmDytWEcjF_QYiCk34fgoXVKnO78kGL1Dll-hY5wB1HJhKeonOz0poPm0_iy4kwmLwrUfLOqQVE2XFRHjP1UIhy4Cu0G17gfcTnoVdUoGX1Iu6nvyG4ZaM2BXYhIkY5EKvJYiyz0LwccsPxJtwlh5mQ74xmIxoZ8fPn4EklYkC1TdimuyKV2IDwWrY6hD_708AJp62UNdxK6cCuIYlfqyWRZ9cC4guL0KOKTihhqxTpuPXF0LyJxRQ"/>
+</div>
+</div>
+</header>
+<!-- Content Canvas -->
+<div class="pt-24 px-8 pb-12">
+<!-- Hero / Welcome -->
+<div class="mb-10 flex justify-between items-end">
+<div>
+<h2 class="text-4xl font-headline font-bold text-on-background mb-2">Vie Communautaire</h2>
+<p class="text-on-surface-variant max-w-xl">L'espace démocratique de Terra Tontine. Consultez les archives, participez aux votes et planifiez l'avenir de notre collectif.</p>
+</div>
+<div class="flex gap-3">
+<button data-action="new-post" class="flex items-center gap-2 px-5 py-2.5 rounded-xl border border-outline-variant text-primary font-bold hover:bg-primary/5 transition-colors">
+<span translate="no" class="material-symbols-outlined">description</span>
+                        Publier un PV
+                    </button>
+</div>
+</div>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-12 gap-6">
+<!-- Section: Calendrier des Assemblées (Large Card) -->
+<section class="col-span-12 lg:col-span-8 bg-surface-container-low rounded-xl p-6 shadow-sm overflow-hidden relative">
+<div class="absolute top-0 right-0 p-8 opacity-10 pointer-events-none">
+<span translate="no" class="material-symbols-outlined text-9xl">event</span>
+</div>
+<div class="relative z-10">
+<div class="flex justify-between items-center mb-6">
+<h3 class="text-xl font-headline font-semibold flex items-center gap-2">
+<span translate="no" class="material-symbols-outlined text-primary">calendar_month</span>
+                                Prochaines Assemblées
+                            </h3>
+<button data-action="new-meeting" class="hidden text-sm font-bold text-primary hover:underline">+ Nouvelle assemblée</button>
+</div>
+<div class="space-y-4" id="meetings-list">
+<p class="text-sm text-on-surface-variant py-4">Chargement…</p>
+</div>
+</div>
+</section>
+<!-- Section: Decisions / Votes (Tall Card) -->
+<section class="col-span-12 lg:col-span-4 bg-tertiary-container text-on-tertiary-container rounded-xl p-6 flex flex-col shadow-sm">
+<h3 class="text-xl font-headline font-semibold mb-6 flex items-center gap-2">
+<span translate="no" class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">how_to_vote</span>
+                        Votes en cours
+                    </h3>
+<div class="flex-1 space-y-4 overflow-y-auto max-h-[28rem]" id="polls-list">
+<p class="text-sm py-4">Chargement…</p>
+</div>
+<button data-action="new-poll" class="hidden mt-4 w-full py-2.5 rounded-xl bg-white/40 font-bold text-sm hover:bg-white/60 transition-colors">+ Lancer un vote</button>
+</section>
+<!-- Section: Repository des PV (Wide Card) -->
+<section class="col-span-12 bg-surface-container rounded-xl p-8 shadow-sm">
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-4">
+<div>
+<h3 class="text-2xl font-headline font-bold text-on-background">Archives &amp; Rapports (PV)</h3>
+<p class="text-on-surface-variant">L'histoire écrite de nos décisions collectives.</p>
+</div>
+<div class="flex gap-2 bg-surface-container-highest p-1 rounded-lg">
+<button class="px-4 py-1.5 bg-white shadow-sm rounded-md text-sm font-bold">Tous</button>
+<button class="px-4 py-1.5 hover:bg-white/50 rounded-md text-sm text-on-surface-variant transition-colors">AG</button>
+<button class="px-4 py-1.5 hover:bg-white/50 rounded-md text-sm text-on-surface-variant transition-colors">Bureau</button>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="posts-grid">
+<!-- PV Document Card 1 (fallback statique, remplacé par community.js) -->
+<div class="group bg-surface p-5 rounded-xl hover:shadow-lg transition-all cursor-pointer border border-outline-variant/10 flex gap-4 items-start">
+<div class="bg-primary/10 p-3 rounded-lg text-primary">
+<span translate="no" class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">article</span>
+</div>
+<div class="flex-1">
+<h5 class="font-bold text-on-background group-hover:text-primary transition-colors">PV Assemblée Générale n°42</h5>
+<p class="text-xs text-on-surface-variant mt-1">28 Septembre 2024 • 1.2 MB</p>
+<div class="mt-3 flex gap-2">
+<span class="text-[10px] px-2 py-0.5 bg-secondary-container text-on-secondary-container rounded-full font-bold">Validé</span>
+<span class="text-[10px] px-2 py-0.5 bg-surface-container-highest text-on-surface-variant rounded-full font-bold">Archive</span>
+</div>
+</div>
+<button class="text-on-surface-variant/40 hover:text-primary">
+<span translate="no" class="material-symbols-outlined">download</span>
+</button>
+</div>
+<!-- PV Document Card 2 -->
+<div class="group bg-surface p-5 rounded-xl hover:shadow-lg transition-all cursor-pointer border border-outline-variant/10 flex gap-4 items-start">
+<div class="bg-primary/10 p-3 rounded-lg text-primary">
+<span translate="no" class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">article</span>
+</div>
+<div class="flex-1">
+<h5 class="font-bold text-on-background group-hover:text-primary transition-colors">Rapport de Trésorerie S1</h5>
+<p class="text-xs text-on-surface-variant mt-1">15 Juillet 2024 • 4.5 MB</p>
+<div class="mt-3 flex gap-2">
+<span class="text-[10px] px-2 py-0.5 bg-secondary-container text-on-secondary-container rounded-full font-bold">Validé</span>
+</div>
+</div>
+<button class="text-on-surface-variant/40 hover:text-primary">
+<span translate="no" class="material-symbols-outlined">download</span>
+</button>
+</div>
+<!-- PV Document Card 3 -->
+<div class="group bg-surface p-5 rounded-xl hover:shadow-lg transition-all cursor-pointer border border-outline-variant/10 flex gap-4 items-start">
+<div class="bg-primary/10 p-3 rounded-lg text-primary">
+<span translate="no" class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">history_edu</span>
+</div>
+<div class="flex-1">
+<h5 class="font-bold text-on-background group-hover:text-primary transition-colors">PV de Constitution Terra</h5>
+<p class="text-xs text-on-surface-variant mt-1">01 Janvier 2022 • Historique</p>
+<div class="mt-3 flex gap-2">
+<span class="text-[10px] px-2 py-0.5 bg-tertiary-container text-on-tertiary-container rounded-full font-bold">Fondation</span>
+</div>
+</div>
+<button class="text-on-surface-variant/40 hover:text-primary">
+<span translate="no" class="material-symbols-outlined">download</span>
+</button>
+</div>
+</div>
+</section>
+<!-- History Section / Statistics -->
+<section class="col-span-12 grid grid-cols-1 md:grid-cols-4 gap-6">
+<div class="bg-white p-6 rounded-xl border border-outline-variant/20 shadow-sm flex flex-col items-center text-center">
+<span class="text-3xl font-headline font-bold text-primary mb-1" data-bind="statMeetings">—</span>
+<p class="text-xs font-bold text-on-surface-variant uppercase tracking-tighter">Assemblées</p>
+</div>
+<div class="bg-white p-6 rounded-xl border border-outline-variant/20 shadow-sm flex flex-col items-center text-center">
+<span class="text-3xl font-headline font-bold text-primary mb-1" data-bind="statPolls">—</span>
+<p class="text-xs font-bold text-on-surface-variant uppercase tracking-tighter">Votes lancés</p>
+</div>
+<div class="bg-white p-6 rounded-xl border border-outline-variant/20 shadow-sm flex flex-col items-center text-center">
+<span class="text-3xl font-headline font-bold text-primary mb-1" data-bind="statBallots">—</span>
+<p class="text-xs font-bold text-on-surface-variant uppercase tracking-tighter">Votes exprimés</p>
+</div>
+<div class="bg-white p-6 rounded-xl border border-outline-variant/20 shadow-sm flex flex-col items-center text-center">
+<span class="text-3xl font-headline font-bold text-primary mb-1" data-bind="statPosts">—</span>
+<p class="text-xs font-bold text-on-surface-variant uppercase tracking-tighter">Comptes rendus</p>
+</div>
+</section>
+</div>
+</div>
+</main>
+<!-- Contextual Floating Button (Filtered: Should show on Home/Dashboard, hiding here as per mandate check: suppressed for Detail/Subpages) -->
+<!-- The mandate says: "You MUST suppress the FAB on Settings, Profile, Details, and Transactional screens." This page feels like a dashboard of its own, but per rule "suppress if the screen's primary purpose aligns perfectly", we keep it only if it's the core home. Let's omit to be safe. -->
+<script src="../assets/js/api/client.js"></script>
+<script src="../assets/js/components/sidebar.js"></script>
+<script src="../assets/js/pages/community.js?v=2"></script>
+<script src="../assets/js/theme.js"></script>
+<script src="../assets/js/i18n.js"></script>
+<script src="../assets/js/topbar.js"></script>
+<script src="../assets/js/ui-actions.js"></script>
+</body></html>

@@ -1,0 +1,347 @@
+<!-- Gestion des Membres - Terra Tontine -->
+<!DOCTYPE html>
+
+<html class="light" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Members - Terra Tontine</title>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,200..900;1,7..72,200..900&amp;family=Nunito+Sans:ital,opsz,wght@0,6..12,200..1000;1,6..12,200..1000&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="../assets/css/tailwind.css"/>
+<style>
+        body { font-family: 'Nunito Sans', sans-serif; background-color: #faf6f0; color: #2e3230; }
+        .font-headline { font-family: 'Literata', serif; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .glass-card { background: rgba(250, 246, 240, 0.7); backdrop-filter: blur(8px); }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #f5f1ea; }
+        ::-webkit-scrollbar-thumb { background: #c4c8bc; border-radius: 10px; }
+    </style>
+<link rel="stylesheet" href="../assets/css/theme.css"/>
+<script>(function(){try{if(localStorage.getItem('terra_theme')==='dark')document.documentElement.classList.add('dark');}catch(e){}})();</script>
+</head>
+<body class="bg-background text-on-surface min-h-screen">
+<!-- SideNavBar Shell -->
+<terra-sidebar active="members"></terra-sidebar>
+<!-- TopAppBar Shell -->
+<header class="fixed top-0 right-0 w-[calc(100%-16rem)] h-16 bg-surface/80 backdrop-blur-md z-40 flex justify-between items-center px-8 shadow-sm">
+<div class="flex items-center bg-surface-container-high rounded-full px-4 py-1.5 w-96">
+<span translate="no" class="material-symbols-outlined text-on-surface-variant mr-2" data-icon="search">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-sm w-full font-body text-on-surface" placeholder="Rechercher membres, cycles ou transactions…" type="text"/>
+</div>
+<div class="flex items-center gap-4">
+<button class="hover:bg-surface-container-high rounded-full p-2 transition-colors text-on-surface-variant">
+<span translate="no" class="material-symbols-outlined" data-icon="history">history</span>
+</button>
+<button class="hover:bg-surface-container-high rounded-full p-2 transition-colors text-on-surface-variant relative">
+<span translate="no" class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-2 right-2.5 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<div class="h-8 w-px bg-outline-variant/30 mx-2"></div>
+<div class="flex items-center gap-3">
+<div class="text-right hidden sm:block">
+<p class="text-xs font-bold text-on-surface leading-tight" data-bind="userName">—</p>
+<p class="text-[10px] text-on-surface-variant" data-bind="userRole">—</p>
+</div>
+<div class="w-10 h-10 rounded-full overflow-hidden border-2 border-primary-container">
+<img data-bind="userAvatar" class="w-full h-full object-cover" data-alt="A professional headshot of a smiling woman with warm lighting and a soft-focus garden background. She has a gentle expression, wearing natural tones that complement the organic Terra brand aesthetic of forest greens and creams." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCqjoskSRf44nKc7H_yqNNObPzeg9QCBJwJTsmH5u2r_fPZCXyIQAykAALiIEyQVycg9iwWGZ91iOTlqmsuB19u5N1q9pdJqOTPG00EOCzxVqzkiSumyGKfEEgcesSU5pW_mUywz71kqOPusinWPGuEoreBSMLWmE0NlS6y3v5qQeMfmkUdyaLvtSFRmyhykhK5Ac0qUqDVqEsrpeDY8T49zz_MspdnN7MUt3ZPxzJIV2SJNvLcW7ziJNFpOhzPrjXKDjbbR3Z39wk"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="ml-64 pt-24 p-8 min-h-screen">
+<div class="max-w-7xl mx-auto">
+<!-- Page Header Section -->
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-4">
+<div>
+<h2 class="text-3xl font-headline font-bold text-on-surface">Membres</h2>
+<p class="text-on-surface-variant mt-1 font-body">Gérez les participants et suivez leurs cotisations.</p>
+</div>
+<button class="bg-primary text-on-primary px-6 py-3 rounded-xl font-bold flex items-center gap-2 shadow-md hover:bg-primary/90 transition-all transform active:scale-95">
+<span translate="no" class="material-symbols-outlined" data-icon="person_add">person_add</span>Ajouter un membre</button>
+</div>
+<!-- Dashboard Stats Row -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+<div class="bg-surface-container rounded-xl p-5 border border-outline-variant/10">
+<p class="text-xs font-label font-bold text-tertiary uppercase tracking-wider">Total membres</p>
+<h3 class="text-2xl font-headline font-bold text-on-surface mt-2">128</h3>
+<p class="text-primary text-xs font-bold mt-1 flex items-center gap-1">
+<span translate="no" class="material-symbols-outlined text-[14px]" data-icon="trending_up">trending_up</span>+12 % vs mois dernier</p>
+</div>
+<div class="bg-surface-container rounded-xl p-5 border border-outline-variant/10">
+<p class="text-xs font-label font-bold text-tertiary uppercase tracking-wider">Fiabilité moy.</p>
+<h3 class="text-2xl font-headline font-bold text-on-surface mt-2">96.4%</h3>
+<div class="w-full bg-surface-container-highest h-1.5 rounded-full mt-3">
+<div class="bg-primary h-1.5 rounded-full" style="width: 96%"></div>
+</div>
+</div>
+<div class="bg-surface-container rounded-xl p-5 border border-outline-variant/10">
+<p class="text-xs font-label font-bold text-tertiary uppercase tracking-wider">Cycles actifs</p>
+<h3 class="text-2xl font-headline font-bold text-on-surface mt-2">14</h3>
+<p class="text-on-surface-variant text-xs mt-1">Réparti sur 3 régions</p>
+</div>
+<div class="bg-surface-container rounded-xl p-5 border border-outline-variant/10">
+<p class="text-xs font-label font-bold text-tertiary uppercase tracking-wider">Invitations en attente</p>
+<h3 class="text-2xl font-headline font-bold text-on-surface mt-2">7</h3>
+<button class="text-primary text-xs font-bold mt-1 hover:underline">Voir les demandes</button>
+</div>
+</div>
+<!-- Table Controls & Filter -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden mb-6">
+<div class="p-4 border-b border-outline-variant/10 flex flex-wrap gap-4 items-center justify-between">
+<div class="flex items-center gap-2 overflow-x-auto pb-2 md:pb-0 no-scrollbar">
+<button class="px-4 py-2 bg-secondary-container text-on-secondary-container rounded-full text-sm font-bold whitespace-nowrap">Tous les membres</button>
+<button class="px-4 py-2 hover:bg-surface-container-high rounded-full text-sm text-on-surface-variant whitespace-nowrap">Actifs uniquement</button>
+<button class="px-4 py-2 hover:bg-surface-container-high rounded-full text-sm text-on-surface-variant whitespace-nowrap">Haute fiabilité</button>
+<button class="px-4 py-2 hover:bg-surface-container-high rounded-full text-sm text-on-surface-variant whitespace-nowrap">Nouvelles adhésions</button>
+</div>
+<div class="flex items-center gap-3">
+<button class="flex items-center gap-2 px-4 py-2 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-colors border border-outline-variant/30">
+<span translate="no" class="material-symbols-outlined text-[20px]" data-icon="filter_list">filter_list</span>
+<span class="text-sm font-bold">Filtres</span>
+</button>
+<button class="flex items-center gap-2 px-4 py-2 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-colors border border-outline-variant/30">
+<span translate="no" class="material-symbols-outlined text-[20px]" data-icon="download">download</span>
+<span class="text-sm font-bold">Exporter</span>
+</button>
+</div>
+</div>
+<!-- Data Table -->
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low/50">
+<th class="px-6 py-4 text-xs font-bold text-tertiary uppercase tracking-widest font-label">Membre</th>
+<th class="px-6 py-4 text-xs font-bold text-tertiary uppercase tracking-widest font-label">Inscription</th>
+<th class="px-6 py-4 text-xs font-bold text-tertiary uppercase tracking-widest font-label">Fiabilité</th>
+<th class="px-6 py-4 text-xs font-bold text-tertiary uppercase tracking-widest font-label">Rôle</th>
+<th class="px-6 py-4 text-xs font-bold text-tertiary uppercase tracking-widest font-label">Statut</th>
+<th class="px-6 py-4 text-xs font-bold text-tertiary uppercase tracking-widest font-label text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/10" id="members-tbody">
+<!-- Lignes injectées dynamiquement par members.js ; ci-dessous = fallback statique -->
+<!-- Member Row 1 -->
+<tr class="hover:bg-surface-container-low/30 transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full overflow-hidden bg-primary-fixed">
+<img class="w-full h-full object-cover" data-alt="Portrait of a young man with a kind smile, set against a warm, sun-drenched outdoor background with soft earthy colors. He is wearing a simple cotton shirt in an off-white cream tone, perfectly aligned with the Terra organic design aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBNJT_4LmKE88nUxbaB_RaeNRX4HiBGzovuhIQ_EQguS94oEopZR0KnaWvmiwCTHIFRkBivWLFq_oQMPspFMc4B3H8vxFuORAeCIENcJ-PpXLZ6E_eNueTucxDtGoftyPBF9Hh6TFfL2JkH_WlHKwGDl1vk1zxEPRE7IdzrmQ5TmFs_Txu1-BvhQ32_KN0J6tfc2iOQaLQWMUwoXtIsAeky8F3F4YKpNUX4-eov7Q98CP-PavRSKdnw6P3iunBTw40voRXe3ek2UZ0"/>
+</div>
+<div>
+<p class="font-bold text-on-surface">Julian Rivers</p>
+<p class="text-xs text-on-surface-variant">julian.r@community.org</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<p class="text-sm text-on-surface">Oct 12, 2023</p>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<span class="text-sm font-bold text-primary">99%</span>
+<div class="w-16 h-1.5 bg-surface-container-highest rounded-full">
+<div class="bg-primary h-1.5 rounded-full" style="width: 99%"></div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<p class="text-sm text-on-surface">4 actifs</p>
+</td>
+<td class="px-6 py-4">
+<span class="px-3 py-1 bg-primary-container/20 text-primary text-[10px] font-bold uppercase rounded-full tracking-wider">Actif</span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="p-2 text-on-surface-variant hover:text-primary rounded-full hover:bg-primary-container/10">
+<span translate="no" class="material-symbols-outlined" data-icon="more_vert">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Member Row 2 -->
+<tr class="hover:bg-surface-container-low/30 transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full overflow-hidden bg-primary-fixed">
+<img class="w-full h-full object-cover" data-alt="Close-up portrait of an elderly woman with silver hair and wise eyes, smiling warmly. The photograph has a soft, golden-hour light effect, utilizing deep greens and warm neutrals in the background to match a rooted, organic UI theme." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCLxQv5BzVWzki6-8pR1I1kqLKbEngutzuTkBVPnmJmp-t7BsOd08D-8DDG2DF_Zh97mZuIHU8FkgOa3TjoafEUESh5bCTrYMNGS1M2UjebGGLMO2rqnIARaPT5FkRzH00IsQ6n3s6E4IaJwvscW3kpZOHKCZJnw06B950JEoVfCv4xxKNkJXTqo0u1dNxtzwJvJonZn1qAn9Pr-whCdVvAC313yakNKmPWlHNpwb2P8OybxQ3hYktfKiNMsZ9zhfWSTw_VDpd_4aA"/>
+</div>
+<div>
+<p class="font-bold text-on-surface">Margaret Chen</p>
+<p class="text-xs text-on-surface-variant">m.chen@legacy.com</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<p class="text-sm text-on-surface">Jan 05, 2024</p>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<span class="text-sm font-bold text-primary">95%</span>
+<div class="w-16 h-1.5 bg-surface-container-highest rounded-full">
+<div class="bg-primary h-1.5 rounded-full" style="width: 95%"></div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<p class="text-sm text-on-surface">2 actifs</p>
+</td>
+<td class="px-6 py-4">
+<span class="px-3 py-1 bg-primary-container/20 text-primary text-[10px] font-bold uppercase rounded-full tracking-wider">Actif</span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="p-2 text-on-surface-variant hover:text-primary rounded-full hover:bg-primary-container/10">
+<span translate="no" class="material-symbols-outlined" data-icon="more_vert">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Member Row 3 -->
+<tr class="hover:bg-surface-container-low/30 transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full overflow-hidden bg-primary-fixed">
+<img class="w-full h-full object-cover" data-alt="A portrait of a person with a creative and modern look, featuring earthy-toned clothing and soft natural lighting. The aesthetic is clean, sophisticated, and organic, with a focus on human warmth and professional yet approachable demeanor, using a forest green and cream palette." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBiMGOCl4pu9xQ5nyzrKxubkDxpsqDFGiFj-cZ5yRWzfdVb2cRpyzkZQdxNyOm3nsx1rI1okmRhgkO4L04DtXFoPNyohn13ESclURD5MbvPf1T_XZbKTK--O1Y1j8jvB97Wmm3UceYCUC--ILkmVmmZZoAPK4vXDn4I8FNdB6RhP6Y4vf1hWs1MGA1GAVUmmLP6R7rm0FXysOe7syl0uY5vLDhFVEG-BDcnfmWHqssF_L5nufXyS3LM0_JMKxNFng8wi_BpbdvxBuI"/>
+</div>
+<div>
+<p class="font-bold text-on-surface">Aris Thorne</p>
+<p class="text-xs text-on-surface-variant">thorne.aris@studio.io</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<p class="text-sm text-on-surface">Nov 22, 2023</p>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<span class="text-sm font-bold text-tertiary">78%</span>
+<div class="w-16 h-1.5 bg-surface-container-highest rounded-full">
+<div class="bg-tertiary h-1.5 rounded-full" style="width: 78%"></div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<p class="text-sm text-on-surface">1 actif</p>
+</td>
+<td class="px-6 py-4">
+<span class="px-3 py-1 bg-surface-container-highest text-on-surface-variant text-[10px] font-bold uppercase rounded-full tracking-wider">Inactive</span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="p-2 text-on-surface-variant hover:text-primary rounded-full hover:bg-primary-container/10">
+<span translate="no" class="material-symbols-outlined" data-icon="more_vert">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Member Row 4 -->
+<tr class="hover:bg-surface-container-low/30 transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full overflow-hidden bg-primary-fixed">
+<img class="w-full h-full object-cover" data-alt="Friendly portrait of a middle-aged person with warm lighting, wearing a green knit sweater that matches a forest green brand color. The setting is an indoor space with plenty of plants and natural wood textures, creating a calm and grounded atmospheric vibe." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDy98uK17_CpjYqQ3v3ulqu6VqaFFmgrmw3aKk6Do86dxRYMlWnLoNGV2sc8dBP1pDmZTg2XpILoDEdqXhQbp2o8raTaWJP4G2IfvSgHq5npMJFg2za2-cBkH2lQgUwJaWeXLCkEYTytLiDTAd0xC8H6s6Us6ZgwK9wXgUWetIOw3c8w99S4SYyIaSt86_01C6ZlgA5HEN0PS599w_5Tkc_XKB-RLhzuEZsTBI6sVjKQGsXgjWGPRFNzZEE42oAcXm2QFBFxTh0wdc"/>
+</div>
+<div>
+<p class="font-bold text-on-surface">Samir Al-Fayed</p>
+<p class="text-xs text-on-surface-variant">samir.al@global.net</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<p class="text-sm text-on-surface">Mar 15, 2024</p>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<span class="text-sm font-bold text-primary">92%</span>
+<div class="w-16 h-1.5 bg-surface-container-highest rounded-full">
+<div class="bg-primary h-1.5 rounded-full" style="width: 92%"></div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<p class="text-sm text-on-surface">3 actifs</p>
+</td>
+<td class="px-6 py-4">
+<span class="px-3 py-1 bg-primary-container/20 text-primary text-[10px] font-bold uppercase rounded-full tracking-wider">Actif</span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="p-2 text-on-surface-variant hover:text-primary rounded-full hover:bg-primary-container/10">
+<span translate="no" class="material-symbols-outlined" data-icon="more_vert">more_vert</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination -->
+<div class="px-6 py-4 bg-surface-container-low/30 border-t border-outline-variant/10 flex items-center justify-between">
+<p class="text-xs text-on-surface-variant" id="members-pagination-info">Chargement…</p>
+<div class="flex items-center gap-2">
+<button class="p-1 rounded-md border border-outline-variant/30 text-on-surface-variant disabled:opacity-30" disabled="">
+<span translate="no" class="material-symbols-outlined" data-icon="chevron_left">chevron_left</span>
+</button>
+<button class="w-8 h-8 flex items-center justify-center rounded-md bg-primary text-on-primary text-xs font-bold">1</button>
+<button class="w-8 h-8 flex items-center justify-center rounded-md hover:bg-surface-container-high text-xs text-on-surface-variant">2</button>
+<button class="w-8 h-8 flex items-center justify-center rounded-md hover:bg-surface-container-high text-xs text-on-surface-variant">3</button>
+<button class="p-1 rounded-md border border-outline-variant/30 text-on-surface-variant">
+<span translate="no" class="material-symbols-outlined" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Contextual Help / Action Card -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="bg-primary-fixed text-on-primary-fixed rounded-xl p-6 relative overflow-hidden group">
+<div class="relative z-10">
+<h4 class="text-lg font-headline font-bold mb-2">Scores de fiabilité des membres</h4>
+<p class="text-sm opacity-80 mb-4">Notre algorithme calcule la confiance selon la ponctualité des cotisations et l'historique des cycles. Les scores élevés débloquent des places prioritaires.</p>
+<button class="text-sm font-bold flex items-center gap-1 group-hover:gap-2 transition-all">En savoir plus sur le score<span translate="no" class="material-symbols-outlined text-[16px]" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+<span translate="no" class="material-symbols-outlined absolute -bottom-4 -right-4 text-9xl opacity-10 rotate-12" data-icon="verified_user" style="font-variation-settings: 'FILL' 1;">verified_user</span>
+</div>
+<div class="bg-tertiary-fixed text-on-tertiary-fixed rounded-xl p-6 relative overflow-hidden group">
+<div class="relative z-10">
+<h4 class="text-lg font-headline font-bold mb-2">Inviter des partenaires</h4>
+<p class="text-sm opacity-80 mb-4">Invitez des leaders communautaires de confiance comme modérateurs des nouveaux cycles de votre région.</p>
+<button class="text-sm font-bold flex items-center gap-1 group-hover:gap-2 transition-all">Gérer les invitations<span translate="no" class="material-symbols-outlined text-[16px]" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+<span translate="no" class="material-symbols-outlined absolute -bottom-4 -right-4 text-9xl opacity-10 rotate-12" data-icon="share_reviews" style="font-variation-settings: 'FILL' 1;">share_reviews</span>
+</div>
+</div>
+</div>
+</main>
+<!-- Floating Atmosphere -->
+<div class="fixed top-0 left-0 w-full h-full pointer-events-none -z-10 overflow-hidden">
+<div class="absolute top-[10%] right-[5%] w-96 h-96 bg-primary/5 rounded-full blur-[100px]"></div>
+<div class="absolute bottom-[20%] left-[10%] w-[500px] h-[500px] bg-tertiary/5 rounded-full blur-[120px]"></div>
+</div>
+<script src="../assets/js/api/client.js"></script>
+<script src="../assets/js/components/sidebar.js"></script>
+<script src="../assets/js/vendor/jspdf.umd.min.js"></script>
+<script src="../assets/js/image-gen.js"></script>
+<script src="../assets/js/pages/members.js?v=2"></script>
+<script>
+        // Micro-interactions for table rows
+        document.querySelectorAll('tbody tr').forEach(row => {
+            row.addEventListener('mouseenter', () => {
+                row.style.transform = 'translateX(4px)';
+            });
+            row.addEventListener('mouseleave', () => {
+                row.style.transform = 'translateX(0)';
+            });
+        });
+
+        // Search bar focus effect
+        const searchInput = document.querySelector('header input');
+        const searchContainer = searchInput.parentElement;
+        searchInput.addEventListener('focus', () => {
+            searchContainer.classList.add('ring-2', 'ring-primary/20', 'bg-surface-container-highest');
+        });
+        searchInput.addEventListener('blur', () => {
+            searchContainer.classList.remove('ring-2', 'ring-primary/20', 'bg-surface-container-highest');
+        });
+    </script>
+<script src="../assets/js/theme.js"></script>
+<script src="../assets/js/i18n.js"></script>
+<script src="../assets/js/topbar.js"></script>
+<script src="../assets/js/ui-actions.js"></script>
+</body></html>

@@ -1,0 +1,57 @@
+
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: terra_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: terra
+      POSTGRES_PASSWORD: terra_secret
+      POSTGRES_DB: terra_tontine
+    ports:
+      - '5432:5432'
+    volumes:
+      - terra_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U terra -d terra_tontine']
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build: ./backend
+    container_name: terra_api
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      # Stack de démo locale → development (la vraie prod exige des secrets forts, cf. README).
+      NODE_ENV: development
+      PORT: 3000
+      DATABASE_URL: postgresql://terra:terra_secret@db:5432/terra_tontine?schema=public
+      FRONTEND_ORIGIN: http://localhost:8080
+      JWT_ACCESS_SECRET: ${JWT_ACCESS_SECRET:-dev_access_secret_change_me}
+      JWT_ACCESS_TTL: 15m
+      JWT_REFRESH_SECRET: ${JWT_REFRESH_SECRET:-dev_refresh_secret_change_me}
+      JWT_REFRESH_TTL: 7d
+      COOKIE_SECURE: 'false'
+      COOKIE_DOMAIN: localhost
+      DEFAULT_CURRENCY: XAF
+    ports:
+      - '3000:3000'
+
+  frontend:
+    image: nginx:alpine
+    container_name: terra_web
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - '8080:80'
+    volumes:
+      - ./frontend:/usr/share/nginx/html:ro
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+
+volumes:
+  terra_pgdata:

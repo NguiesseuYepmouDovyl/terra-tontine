@@ -1,0 +1,366 @@
+<!-- Détail du Cycle - Terra Tontine -->
+<!DOCTYPE html>
+
+<html class="light" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Terra Tontine - Cycle Alpha Detail</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,700&amp;family=Nunito+Sans:wght@300;400;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="../assets/css/tailwind.css"/>
+<style>
+        body { font-family: 'Nunito Sans', sans-serif; }
+        h1, h2, h3, .font-headline { font-family: 'Literata', serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .scrollbar-hide::-webkit-scrollbar { display: none; }
+        .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+<link rel="stylesheet" href="../assets/css/theme.css"/>
+<script>(function(){try{if(localStorage.getItem('terra_theme')==='dark')document.documentElement.classList.add('dark');}catch(e){}})();</script>
+</head>
+<body class="bg-background text-on-surface min-h-screen">
+<!-- SideNavBar -->
+<terra-sidebar active="cycles"></terra-sidebar>
+<!-- TopAppBar -->
+<header class="fixed top-0 right-0 w-[calc(100%-16rem)] h-16 z-40 bg-surface/80 backdrop-blur-md flex justify-between items-center px-8 shadow-sm">
+<div class="flex items-center gap-4 bg-surface-container-highest/30 px-4 py-1.5 rounded-full w-96">
+<span translate="no" class="material-symbols-outlined text-on-surface-variant">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-sm w-full font-body" placeholder="Rechercher membres ou cycles…" type="text"/>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-4">
+<button class="hover:bg-surface-container-high rounded-full p-2 transition-colors relative">
+<span translate="no" class="material-symbols-outlined text-on-surface-variant">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-tertiary rounded-full"></span>
+</button>
+<button class="hover:bg-surface-container-high rounded-full p-2 transition-colors">
+<span translate="no" class="material-symbols-outlined text-on-surface-variant">history</span>
+</button>
+</div>
+<div class="flex items-center gap-3 pl-4 border-l border-outline-variant/30">
+<div class="text-right">
+<p class="text-sm font-bold text-on-surface" data-bind="userName">—</p>
+<p class="text-xs text-on-surface-variant" data-bind="userRole">—</p>
+</div>
+<img data-bind="userAvatar" class="w-10 h-10 rounded-full border-2 border-primary/20 object-cover" data-alt="A professional headshot of a woman in her early 30s with a warm, approachable smile. She has dark wavy hair and is wearing a forest green organic cotton blouse. The background is a soft, blurred home office filled with lush green houseplants and natural sunlight filtering through linen curtains, maintaining the Terra brand's rooted and earthy aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBdBt7-Ye2E0i81ov7uCPmkh-BZILplfb_xwjAmRfS9TPef1bFIbRxBaQDXayN8aUGGUYZYH620Iz3BPSMMsgivWirBxuLk5hR0kTG6ieV7ZFQupu4uAZFJoKklrmT8OFm6-K7i5xdro5RS4Eh1hwFHggU6ce3wujTUGo7JyxT-JP_Id08R1pcNSw8MsFqMWAWgfzHjCmURPepTBhp1PU4JFC2-VlrRdWHElkYD2ih34Xlh462cRl9cDM9ebuTHsHOZMki9tpRp5J0"/>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="ml-64 pt-16 p-8 min-h-screen">
+<!-- Page Header -->
+<div class="flex justify-between items-end mb-8">
+<div>
+<nav class="flex text-sm text-on-surface-variant mb-2 gap-2 items-center">
+<span>Cycles</span>
+<span translate="no" class="material-symbols-outlined text-xs">chevron_right</span>
+<span class="text-primary font-semibold" data-bind="cycleName">Cycle</span>
+</nav>
+<h2 class="text-4xl font-headline font-bold text-on-surface" data-bind="cycleName">Cycle</h2>
+<p class="text-on-surface-variant mt-1" data-bind="cycleSubtitle">—</p>
+<select id="cycle-switcher" class="hidden mt-3 bg-surface-container border border-outline-variant/30 rounded-lg text-sm py-2 px-3 text-on-surface focus:ring-primary focus:border-primary" title="Changer de cycle"></select>
+</div>
+<div class="flex items-center gap-3">
+<button id="join-cycle" class="hidden items-center gap-2 px-6 py-3 bg-secondary-container text-on-secondary-container rounded-xl font-bold hover:opacity-90 transition-all active:scale-95 shadow-sm">
+<span translate="no" class="material-symbols-outlined">person_add</span>Rejoindre le cycle</button>
+<button id="activate-cycle" class="hidden items-center gap-2 px-6 py-3 bg-primary text-on-primary rounded-xl font-bold hover:opacity-90 transition-all active:scale-95 shadow-sm">
+<span translate="no" class="material-symbols-outlined">play_circle</span>Activer le cycle</button>
+<button id="download-schedule" class="flex items-center gap-2 px-6 py-3 bg-primary/10 text-primary border border-primary/20 rounded-xl font-bold hover:bg-primary hover:text-on-primary transition-all active:scale-95 shadow-sm">
+<span translate="no" class="material-symbols-outlined">download</span>Télécharger l'échéancier</button>
+</div>
+</div>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-12 gap-6">
+<!-- Timeline Section (Full Width) -->
+<section class="col-span-12 bg-surface-container rounded-xl p-8 shadow-sm">
+<div class="flex justify-between items-center mb-8">
+<h3 class="text-xl font-headline font-bold flex items-center gap-2">
+<span translate="no" class="material-symbols-outlined text-primary">event_repeat</span>Chronologie annuelle du cycle</h3>
+<span class="px-4 py-1 bg-tertiary-fixed text-on-tertiary-fixed rounded-full text-sm font-bold" id="timeline-badge">—</span>
+</div>
+<div class="relative overflow-x-auto scrollbar-hide pb-4">
+<div class="flex min-w-[1000px] justify-between relative" id="timeline-track">
+<!-- Connecting Line -->
+<div class="absolute top-8 left-0 w-full h-1 bg-outline-variant/30 rounded-full -z-0"></div>
+<div class="absolute top-8 left-0 w-[42%] h-1 bg-primary rounded-full -z-0"></div>
+<!-- Months -->
+<!-- Past Months -->
+<div class="flex flex-col items-center gap-4 relative z-10 w-24">
+<div class="w-16 h-16 rounded-full bg-primary text-on-primary flex items-center justify-center shadow-md">
+<span translate="no" class="material-symbols-outlined">check</span>
+</div>
+<div class="text-center">
+<p class="font-bold text-sm">MAR</p>
+<p class="text-xs text-on-surface-variant">Terminé</p>
+</div>
+</div>
+<div class="flex flex-col items-center gap-4 relative z-10 w-24 opacity-60">
+<div class="w-16 h-16 rounded-full bg-primary text-on-primary flex items-center justify-center shadow-md">
+<span translate="no" class="material-symbols-outlined">check</span>
+</div>
+<div class="text-center">
+<p class="font-bold text-sm">AVR</p>
+<p class="text-xs">Terminé</p>
+</div>
+</div>
+<div class="flex flex-col items-center gap-4 relative z-10 w-24 opacity-60">
+<div class="w-16 h-16 rounded-full bg-primary text-on-primary flex items-center justify-center shadow-md">
+<span translate="no" class="material-symbols-outlined">check</span>
+</div>
+<div class="text-center">
+<p class="font-bold text-sm">MAI</p>
+<p class="text-xs">Terminé</p>
+</div>
+</div>
+<div class="flex flex-col items-center gap-4 relative z-10 w-24 opacity-60">
+<div class="w-16 h-16 rounded-full bg-primary text-on-primary flex items-center justify-center shadow-md">
+<span translate="no" class="material-symbols-outlined">check</span>
+</div>
+<div class="text-center">
+<p class="font-bold text-sm">JUN</p>
+<p class="text-xs">Terminé</p>
+</div>
+</div>
+<!-- Current Month -->
+<div class="flex flex-col items-center gap-4 relative z-10 w-24 transform scale-110">
+<div class="w-16 h-16 rounded-full bg-tertiary text-on-tertiary flex items-center justify-center shadow-lg ring-4 ring-tertiary-fixed">
+<span class="font-bold">JUL</span>
+</div>
+<div class="text-center">
+<p class="font-bold text-sm text-tertiary">ACTUEL</p>
+<p class="text-xs text-on-surface-variant font-bold">En cours</p>
+</div>
+</div>
+<!-- Future Months -->
+<div class="flex flex-col items-center gap-4 relative z-10 w-24">
+<div class="w-16 h-16 rounded-full bg-surface-container-highest border-2 border-dashed border-outline-variant flex items-center justify-center">
+<span translate="no" class="material-symbols-outlined text-outline-variant">schedule</span>
+</div>
+<div class="text-center">
+<p class="font-bold text-sm text-on-surface-variant">AOÛ</p>
+</div>
+</div>
+<div class="flex flex-col items-center gap-4 relative z-10 w-24">
+<div class="w-16 h-16 rounded-full bg-surface-container-highest border-2 border-dashed border-outline-variant flex items-center justify-center">
+<span translate="no" class="material-symbols-outlined text-outline-variant">schedule</span>
+</div>
+<div class="text-center">
+<p class="font-bold text-sm text-on-surface-variant">SEP</p>
+</div>
+</div>
+<div class="flex flex-col items-center gap-4 relative z-10 w-24">
+<div class="w-16 h-16 rounded-full bg-surface-container-highest border-2 border-dashed border-outline-variant flex items-center justify-center">
+<span translate="no" class="material-symbols-outlined text-outline-variant">schedule</span>
+</div>
+<div class="text-center">
+<p class="font-bold text-sm text-on-surface-variant">OCT</p>
+</div>
+</div>
+<div class="flex flex-col items-center gap-4 relative z-10 w-24">
+<div class="w-16 h-16 rounded-full bg-surface-container-highest border-2 border-dashed border-outline-variant flex items-center justify-center">
+<span translate="no" class="material-symbols-outlined text-outline-variant">schedule</span>
+</div>
+<div class="text-center">
+<p class="font-bold text-sm text-on-surface-variant">NOV</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Beneficiary of the Month -->
+<section class="col-span-12 lg:col-span-4 bg-primary text-on-primary rounded-xl p-8 shadow-lg relative overflow-hidden">
+<div class="absolute -right-12 -top-12 w-48 h-48 bg-white/10 rounded-full blur-3xl"></div>
+<h3 class="text-xl font-headline font-bold mb-6 flex items-center gap-2">
+<span translate="no" class="material-symbols-outlined">stars</span>Prochain bénéficiaire</h3>
+<div class="flex flex-col items-center text-center">
+<div class="relative mb-4">
+<div id="benef-avatar" class="w-32 h-32 rounded-full border-4 border-on-primary/30 shadow-xl bg-on-primary/15 flex items-center justify-center text-4xl font-headline font-bold">—</div>
+<div class="absolute bottom-0 right-0 bg-tertiary text-on-tertiary p-2 rounded-full border-2 border-primary">
+<span translate="no" class="material-symbols-outlined text-sm">emoji_events</span>
+</div>
+</div>
+<h4 class="text-2xl font-bold" data-bind="benefName">—</h4>
+<p class="text-on-primary/80 mb-6" data-bind="benefSince">—</p>
+<div class="w-full bg-white/10 rounded-xl p-4 backdrop-blur-sm border border-white/10">
+<p class="text-xs uppercase tracking-widest opacity-70 mb-1">Versement total</p>
+<p class="text-3xl font-bold" data-bind="benefPayout">—</p>
+<p class="text-sm mt-2 font-semibold" data-bind="benefDate">—</p>
+</div>
+<button id="payout-btn" class="hidden mt-5 items-center gap-2 px-5 py-2.5 bg-on-primary text-primary rounded-xl font-bold hover:opacity-90 transition-all active:scale-95">
+<span translate="no" class="material-symbols-outlined">redeem</span>Verser le pot</button>
+</div>
+</section>
+<!-- Participant Status List -->
+<section class="col-span-12 lg:col-span-8 bg-surface-container-low rounded-xl p-8 shadow-sm">
+<div class="flex justify-between items-center mb-6">
+<h3 class="text-xl font-headline font-bold">Cotisations de juillet</h3>
+<div class="flex gap-4">
+<div class="flex items-center gap-1.5 text-xs text-on-surface-variant font-bold">
+<span class="w-2.5 h-2.5 rounded-full bg-primary"></span>Payé</div>
+<div class="flex items-center gap-1.5 text-xs text-on-surface-variant font-bold">
+<span class="w-2.5 h-2.5 rounded-full bg-tertiary"></span>En attente</div>
+<div class="flex items-center gap-1.5 text-xs text-on-surface-variant font-bold">
+<span class="w-2.5 h-2.5 rounded-full bg-error"></span>En retard</div>
+</div>
+</div>
+<div class="space-y-4" id="participants-list">
+<!-- Participant Row 1 (fallback statique, remplacé par cycles.js) -->
+<div class="flex items-center justify-between p-4 bg-surface rounded-xl border border-outline-variant/10 hover:border-primary/30 transition-colors">
+<div class="flex items-center gap-4">
+<img class="w-12 h-12 rounded-full object-cover" data-alt="A close-up portrait of a young man with a friendly expression, wearing a minimalist tan t-shirt. He has short dark hair and is standing outdoors in a blooming meadow at dusk. The lighting is soft and ethereal, with warm sunset tones and a gentle bokeh of wildflowers in the background, fitting the Terra aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAC9qZAVoPEou_a6IVDpUPkIPfz2XmFIHrfSKTxJUkoxlEb55S9XuChyEX7uFb2GgfsdALt2DGru4mKgc_m5mVPpwVknE80Rf2vjf0Ze0_ceKUZ8nnwa-jrJI8iIsSWX7jaztwRjY-PgyOadMPSsZbxo4Dg7ZzaSwqli89CSNJUpygLnC8u5h9Pyhka2vrqI_pxqL3ZxeKaPuQaC1A8T_KMdEw9et9-9opLMmqmnpE6Dm69ngG7suOyhLdloprSIUDn3e5DMzR8Oog"/>
+<div>
+<p class="font-bold">Marcus Thorne</p>
+<p class="text-xs text-on-surface-variant">Niveau : Contributeur</p>
+</div>
+</div>
+<div class="text-right flex items-center gap-8">
+<div>
+<p class="text-sm font-bold">100 FCFA</p>
+<p class="text-[10px] text-on-surface-variant uppercase">Contribution</p>
+</div>
+<span class="px-3 py-1 bg-primary/10 text-primary rounded-full text-xs font-bold border border-primary/20">Payé</span>
+</div>
+</div>
+<!-- Participant Row 2 -->
+<div class="flex items-center justify-between p-4 bg-surface rounded-xl border border-outline-variant/10 hover:border-primary/30 transition-colors">
+<div class="flex items-center gap-4">
+<img class="w-12 h-12 rounded-full object-cover" data-alt="A vibrant portrait of a middle-aged woman with curly copper hair and a bright smile. She is wearing a mustard yellow linen dress and sitting in a greenhouse filled with tropical ferns. Soft dappled sunlight filters through the glass, creating a warm, organic, and life-filled atmosphere consistent with the Terra design system." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDXBw52FOkEdMxvg747W9WB2i0tA5N8Vw3v0RizJUwTjxIcbG644XXBZkMN8q6bzaX94u290Q7NVbm0ylFAznLJlvEclvXWFL8xJJPdOiFICKZvpLTll7YLFnPZbhuyMY1dVRAQbaqOwbyKgW58NOCDx41AnOJKsFtqB0QgNEO8JtISf0n-GoC1RrG7cvjbZMA-JYkN_B8d5hjgeK9MnUsdnOwkZedfEJLNDczLtCUiwn9mC_a9S5039dvjMOs8RLfNSru0T1JeNNI"/>
+<div>
+<p class="font-bold">Sarah Jenkins</p>
+<p class="text-xs text-on-surface-variant">Niveau : Contributeur</p>
+</div>
+</div>
+<div class="text-right flex items-center gap-8">
+<div>
+<p class="text-sm font-bold">100 FCFA</p>
+<p class="text-[10px] text-on-surface-variant uppercase">Contribution</p>
+</div>
+<span class="px-3 py-1 bg-tertiary/10 text-tertiary rounded-full text-xs font-bold border border-tertiary/20">En attente</span>
+</div>
+</div>
+<!-- Participant Row 3 -->
+<div class="flex items-center justify-between p-4 bg-surface rounded-xl border border-outline-variant/10 hover:border-primary/30 transition-colors">
+<div class="flex items-center gap-4">
+<img class="w-12 h-12 rounded-full object-cover" data-alt="A calm portrait of a man in his late 20s with glasses and a thoughtful expression. He is wearing a charcoal wool sweater and is seated in a modern, wood-paneled workshop. The lighting is soft and focused, emphasizing a sense of craftsmanship and stability in line with the rooted warmth of the Terra brand." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBg9KYhT1aBV5TQVs5-CL6f-O7avr6V7nmd9gbs2PY0x-p8PQb9nSVcxI7HXwtMHnXOMzVlcfuYAqvmhMXdzGgUYJ4x7QuB2Im917kbl5zJ04d8CIdG8JziibmXwktiO1oKKIffRxw8oj7wuoOZNtYggmFt0YXCyDLggFOVFO2s_tSaHo_eO4_u89dwIPOy6yarRpzxHL6HFNsTZA5mFu_UtZmOrLdtDaOJddho2NgB2vN828BwkZqcKNn8h66U6fFTP3EoWqjNIfo"/>
+<div>
+<p class="font-bold">David Chen</p>
+<p class="text-xs text-on-surface-variant">Niveau : Contributeur</p>
+</div>
+</div>
+<div class="text-right flex items-center gap-8">
+<div>
+<p class="text-sm font-bold">100 FCFA</p>
+<p class="text-[10px] text-on-surface-variant uppercase">Contribution</p>
+</div>
+<span class="px-3 py-1 bg-error/10 text-error rounded-full text-xs font-bold border border-error/20">En retard (2 j)</span>
+</div>
+</div>
+<!-- Participant Row 4 -->
+<div class="flex items-center justify-between p-4 bg-surface rounded-xl border border-outline-variant/10 hover:border-primary/30 transition-colors">
+<div class="flex items-center gap-4">
+<img class="w-12 h-12 rounded-full object-cover" data-alt="A portrait of a serene woman with long silver hair and elegant features, wearing a cream-colored silk scarf. She is standing on a balcony overlooking a rolling landscape of green hills at dawn. The morning light is soft and hazy, creating a peaceful and grounded visual that aligns with the organic and approachable Terra theme." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC64GoRgP3Lbf8hxAcHypwa3FZIVq6N4k0dhYTV6FM6hOWs6Og3NiuxJsyLxxoOEOMh5sTJnySbSl_xKnsRzSHE5e_Cqvm84JmZj8z8eLBuI_45jMV7itowJxT0-831nLyhbCZCI_W6awGLwTrXWRbjEB3pvbcYXasGf_ihFUHCQKCUcSsWvmZnUwTBVa9nSPwDDyn5XP9KzWLBE10n_UnGBWJwLAQqoqo7_2kZ_KZ5OwFdIs9Eq1Tlt0guMlKdTmXxbEqiKURzLrI"/>
+<div>
+<p class="font-bold">Linda Wu</p>
+<p class="text-xs text-on-surface-variant">Niveau : Contributeur</p>
+</div>
+</div>
+<div class="text-right flex items-center gap-8">
+<div>
+<p class="text-sm font-bold">100 FCFA</p>
+<p class="text-[10px] text-on-surface-variant uppercase">Contribution</p>
+</div>
+<span class="px-3 py-1 bg-primary/10 text-primary rounded-full text-xs font-bold border border-primary/20">Payé</span>
+</div>
+</div>
+</div>
+<button class="w-full mt-6 py-3 border-2 border-dashed border-outline-variant text-on-surface-variant font-bold rounded-xl hover:bg-surface-container-high transition-colors">Voir les 12 participants</button>
+</section>
+<!-- Cycle Metrics/Stats -->
+<section class="col-span-12 grid grid-cols-1 md:grid-cols-4 gap-6">
+<div class="bg-white p-6 rounded-xl shadow-sm border border-outline-variant/10">
+<p class="text-on-surface-variant text-sm font-bold uppercase tracking-wider mb-2">Objectif du cycle</p>
+<p class="text-2xl font-headline font-bold text-primary" id="metric-goal">—</p>
+<div class="w-full h-1.5 bg-outline-variant/20 rounded-full mt-4 overflow-hidden">
+<div class="w-[42%] h-full bg-primary"></div>
+</div>
+</div>
+<div class="bg-white p-6 rounded-xl shadow-sm border border-outline-variant/10">
+<p class="text-on-surface-variant text-sm font-bold uppercase tracking-wider mb-2">Collecté (juillet)</p>
+<p class="text-2xl font-headline font-bold text-primary" id="metric-collected">—</p>
+<p class="text-xs text-on-surface-variant mt-2" id="metric-collected-pct">—</p>
+</div>
+<div class="bg-white p-6 rounded-xl shadow-sm border border-outline-variant/10">
+<p class="text-on-surface-variant text-sm font-bold uppercase tracking-wider mb-2">Fonds de réserve</p>
+<p class="text-2xl font-headline font-bold text-tertiary">450 FCFA</p>
+<p class="text-xs text-on-surface-variant mt-2">+5 % vs cycle précédent</p>
+</div>
+<div class="bg-white p-6 rounded-xl shadow-sm border border-outline-variant/10">
+<p class="text-on-surface-variant text-sm font-bold uppercase tracking-wider mb-2">Santé des membres</p>
+<div class="flex items-center gap-2 mt-1">
+<p class="text-2xl font-headline font-bold text-primary">Excellent</p>
+<span translate="no" class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">eco</span>
+</div>
+<p class="text-xs text-on-surface-variant mt-2">98 % de paiements à temps</p>
+</div>
+</section>
+</div>
+</main>
+<script src="../assets/js/api/client.js"></script>
+<script src="../assets/js/vendor/jspdf.umd.min.js"></script>
+<script src="../assets/js/image-gen.js"></script>
+<script src="../assets/js/components/sidebar.js"></script>
+<script src="../assets/js/pages/cycles.js?v=7"></script>
+<script>
+        // Micro-interactions and effects
+        document.querySelectorAll('button').forEach(button => {
+            button.addEventListener('mousedown', () => {
+                button.classList.add('scale-95');
+            });
+            button.addEventListener('mouseup', () => {
+                button.classList.remove('scale-95');
+            });
+            button.addEventListener('mouseleave', () => {
+                button.classList.remove('scale-95');
+            });
+        });
+
+        // Simple smooth scroll behavior for timeline
+        const timeline = document.querySelector('.overflow-x-auto');
+        if (timeline) {
+            let isDown = false;
+            let startX;
+            let scrollLeft;
+
+            timeline.addEventListener('mousedown', (e) => {
+                isDown = true;
+                timeline.classList.add('active');
+                startX = e.pageX - timeline.offsetLeft;
+                scrollLeft = timeline.scrollLeft;
+            });
+            timeline.addEventListener('mouseleave', () => {
+                isDown = false;
+            });
+            timeline.addEventListener('mouseup', () => {
+                isDown = false;
+            });
+            timeline.addEventListener('mousemove', (e) => {
+                if (!isDown) return;
+                e.preventDefault();
+                const x = e.pageX - timeline.offsetLeft;
+                const walk = (x - startX) * 2;
+                timeline.scrollLeft = scrollLeft - walk;
+            });
+        }
+    </script>
+<script src="../assets/js/theme.js"></script>
+<script src="../assets/js/i18n.js"></script>
+<script src="../assets/js/topbar.js"></script>
+<script src="../assets/js/ui-actions.js"></script>
+</body></html>

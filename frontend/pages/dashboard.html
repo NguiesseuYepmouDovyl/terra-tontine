@@ -1,0 +1,184 @@
+<!-- Tableau de Bord - Terra Tontine -->
+<!DOCTYPE html>
+
+<html class="light" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Dashboard | Terra Tontine</title>
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,700;7..72,900&amp;family=Nunito+Sans:wght@300;400;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="../assets/css/tailwind.css"/>
+<style>
+        body { font-family: 'Nunito Sans', sans-serif; }
+        h1, h2, h3, .font-headline { font-family: 'Literata', serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            vertical-align: middle;
+        }
+        .soft-shadow { box-shadow: 0 4px 20px rgba(46, 50, 48, 0.06); }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+    </style>
+<link rel="stylesheet" href="../assets/css/theme.css"/>
+<script>(function(){try{if(localStorage.getItem('terra_theme')==='dark')document.documentElement.classList.add('dark');}catch(e){}})();</script>
+</head>
+<body class="bg-background text-on-surface">
+<!-- SideNavBar -->
+<terra-sidebar active="dashboard"></terra-sidebar>
+<!-- TopAppBar -->
+<header class="fixed top-0 right-0 w-[calc(100%-16rem)] h-16 z-40 bg-surface/80 backdrop-blur-md flex justify-between items-center px-8 shadow-sm">
+<div class="flex items-center bg-surface-container-high px-4 py-2 rounded-full w-96">
+<span translate="no" class="material-symbols-outlined text-on-surface-variant mr-2">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-sm w-full placeholder:text-on-surface-variant/60" placeholder="Rechercher comptes, cycles…" type="text"/>
+</div>
+<div class="flex items-center gap-4">
+<button class="hover:bg-surface-container-high rounded-full p-2 transition-colors relative">
+<span translate="no" class="material-symbols-outlined text-primary">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<button class="hover:bg-surface-container-high rounded-full p-2 transition-colors">
+<span translate="no" class="material-symbols-outlined text-primary">history</span>
+</button>
+<div class="h-8 w-px bg-outline-variant/40 mx-2"></div>
+<div class="flex items-center gap-3 pl-2 cursor-pointer group">
+<div class="text-right">
+<p class="text-xs font-bold leading-tight" data-bind="userName">—</p>
+<p class="text-[10px] text-on-surface-variant" data-bind="userRole">—</p>
+</div>
+<img data-bind="userAvatar" class="w-10 h-10 rounded-full border-2 border-primary-fixed" data-alt="A warm, professional portrait of a Hispanic woman in her late 30s with a kind expression. She has dark hair tied back and is wearing a soft cream-colored linen shirt. The background is a blurred, naturally lit interior with wooden accents and indoor plants, maintaining a rooted, earthy aesthetic that aligns with the forest green and warm cream brand colors." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBYbo_tymcySRazE7SBBvAc0aW957qTNB5CCNEjgV1WurkJCgFGRQTjGKDOW9Sxrf4m6Ly5Oe_SNVeXVUDzXl1Ke1vlxUk64FlGLZ1uUEYtDNvRnE-noVYckT5s-Ob0bCMjViwMS92OydiUoZ6wEMziPTEZsddzAFbHhRoPojrTANEFpAKsTBmIZKnphmKZLOX9ZtZBpVa3HqYXJX3f_eBoUqhCNp2WRI1Qkhc60qQzfYeu9Zu6xe44j0YgZSiru7lAobHiFBdIPfk"/>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="ml-64 pt-24 px-8 pb-12 min-h-screen">
+<!-- Welcome Header -->
+<div class="mb-8 flex justify-between items-end">
+<div>
+<h2 class="text-3xl font-headline font-black text-on-surface">Vue d'ensemble</h2>
+<p class="text-on-surface-variant font-medium">Enracinés dans la croissance collective. <span data-bind="today"></span></p>
+</div>
+<button data-action="make-contribution" class="bg-primary text-on-primary px-6 py-3 rounded-xl font-bold flex items-center gap-2 hover:brightness-110 transition-all active:scale-95 shadow-lg">
+<span translate="no" class="material-symbols-outlined">payments</span>
+                Faire une cotisation
+            </button>
+</div>
+<!-- Bento Grid Stats -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-10">
+<!-- Summary Total -->
+<div class="md:col-span-2 bg-primary text-on-primary p-8 rounded-xl relative overflow-hidden flex flex-col justify-between h-64 soft-shadow">
+
+<div class="relative z-10">
+<span class="text-on-primary-container bg-primary-container/40 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-widest">Trésorerie communautaire</span>
+<h3 class="text-5xl font-headline font-black mt-4" data-bind="totalPool">—</h3>
+<p class="mt-2 text-primary-fixed opacity-90 flex items-center gap-1">
+<span translate="no" class="material-symbols-outlined text-sm">group</span><span data-bind="membersLine">—</span></p>
+</div>
+<div class="relative z-10 flex gap-4">
+<div class="bg-white/10 p-4 rounded-lg flex-1">
+<p class="text-[10px] uppercase font-bold opacity-70">Cycles actifs</p>
+<p class="text-2xl font-headline font-bold" data-bind="activeCycles">—</p>
+</div>
+<div class="bg-white/10 p-4 rounded-lg flex-1">
+<p class="text-[10px] uppercase font-bold opacity-70">Prêts actifs</p>
+<p class="text-2xl font-headline font-bold" data-bind="activeLoans">—</p>
+</div>
+</div>
+</div>
+<!-- Next Beneficiary -->
+<div class="bg-tertiary-container text-on-tertiary-container p-6 rounded-xl soft-shadow flex flex-col justify-between">
+<div>
+<div class="flex justify-between items-start mb-4">
+<span translate="no" class="material-symbols-outlined text-3xl">celebration</span>
+<span class="bg-white/30 text-[10px] font-black px-2 py-1 rounded">PROCHAIN VERSEMENT</span>
+</div>
+<h4 class="text-lg font-headline font-bold leading-tight" data-bind="benefName">—</h4>
+<p class="text-sm opacity-80 mb-4" data-bind="benefDate">—</p>
+</div>
+<div class="space-y-3">
+<div class="w-full bg-white/20 h-2 rounded-full overflow-hidden">
+<div id="dash-benef-bar" class="bg-on-tertiary-container h-full" style="width:0%"></div>
+</div>
+<div class="flex justify-between text-xs font-bold">
+<span data-bind="benefPct">—</span>
+<span data-bind="benefAmounts">—</span>
+</div>
+</div>
+</div>
+<!-- Upcoming Contribution -->
+<div class="bg-surface-container-highest p-6 rounded-xl border border-outline-variant/20 soft-shadow flex flex-col">
+<span translate="no" class="material-symbols-outlined text-primary text-3xl mb-4">event_repeat</span>
+<h4 class="text-lg font-headline font-bold leading-tight">Prochaine cotisation</h4>
+<p class="text-sm text-on-surface-variant mb-6" data-bind="upCycle">—</p>
+<div class="mt-auto">
+<p class="text-2xl font-headline font-black text-on-surface" data-bind="upAmount">—</p>
+<p class="text-xs text-error font-bold flex items-center gap-1 mt-1">
+<span translate="no" class="material-symbols-outlined text-sm">timer</span><span data-bind="upDue">—</span></p>
+</div>
+</div>
+</div>
+<!-- Middle Section: Analytics & Activity -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<!-- Savings Growth Chart Container -->
+<div class="lg:col-span-2 bg-white rounded-xl p-8 soft-shadow border border-outline-variant/10">
+<div class="flex justify-between items-center mb-8">
+<h3 class="text-xl font-headline font-bold">Croissance de l'épargne</h3>
+<div class="flex gap-2">
+<button class="px-3 py-1 bg-surface-container-low text-xs font-bold rounded-full">6M</button>
+<button class="px-3 py-1 text-xs font-bold rounded-full hover:bg-surface-container-low">1 an</button>
+<button class="px-3 py-1 text-xs font-bold rounded-full hover:bg-surface-container-low">TOUT</button>
+</div>
+</div>
+<!-- Chart Area (rempli depuis l'API : épargne mensuelle réelle) -->
+<div id="dash-chart" class="relative h-64 w-full flex items-end gap-3 px-2"></div>
+<div id="dash-chart-labels" class="flex justify-between mt-4 text-[10px] font-bold text-on-surface-variant/60 uppercase tracking-widest px-2"></div>
+</div>
+<!-- Recent Activity List -->
+<div class="bg-surface-container p-6 rounded-xl soft-shadow">
+<div class="flex justify-between items-center mb-6">
+<h3 class="text-lg font-headline font-bold">Activité récente</h3>
+<a class="text-xs font-bold text-primary hover:underline" href="#">Tout voir</a>
+</div>
+<div id="dash-activity" class="space-y-5">
+<p class="text-sm text-on-surface-variant py-4">Chargement…</p>
+</div>
+</div>
+</div>
+<!-- Bottom Detail Section -->
+<div class="mt-10 grid grid-cols-1 md:grid-cols-2 gap-8">
+<!-- Active Cycles Details -->
+<div class="bg-white rounded-xl p-8 soft-shadow">
+<h3 class="text-xl font-headline font-bold mb-6">Vos cycles actifs</h3>
+<div id="dash-cycles" class="space-y-4">
+<p class="text-sm text-on-surface-variant">Chargement…</p>
+</div>
+</div>
+<!-- Community Growth Context Image -->
+<div class="relative rounded-xl overflow-hidden min-h-[300px] flex items-end p-8 soft-shadow">
+<div class="absolute inset-0 bg-cover bg-center" data-alt="A lush, warm-toned photograph of several people's hands together holding a small green seedling in a bed of rich dark soil. The lighting is golden hour sunlight, soft and atmospheric, highlighting the textures of the earth and the delicate green leaves. The overall mood is communal, hopeful, and grounded, perfectly reflecting the brand's 'Rooted Warmth' and earthy forest green and cream palette." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCyz2a7RI9zsVXNgriaPGY4PC-z-3VOKMSbz6bQSz2Boyh2ykLTDYOS_Bh8FB7hvAEGm8yXAq5HYSAm1jpNArprSZi7PGxo5o6onILY-yElY3tYP9rTvn0_uSfv4-hVmX0g4Za6k2Xa-0danJOR7lidSurQNL2xhfXIfvPnQC2VG6W8lde5obFm7RC9Gs4ai7olS6dVpZRhQ-pvK-Z94brk6QBi1gHRikLck3UeRhq3B2IgRKZVXwW2LYpk7XWtji7nDZ9fAQPaMrU')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+<div class="relative z-10 text-white">
+<h3 class="text-2xl font-headline font-black mb-2">Plus forts ensemble</h3>
+<p class="text-white/80 text-sm max-w-sm">Terra Tontine réunit déjà <span data-bind="membersStat">—</span> membres qui sécurisent leur avenir grâce à la confiance communautaire et à l'épargne collective.</p>
+<button class="mt-6 flex items-center gap-2 text-sm font-bold hover:gap-3 transition-all">
+                        Inviter un voisin
+                        <span translate="no" class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+<script src="../assets/js/api/client.js"></script>
+<script src="../assets/js/components/sidebar.js"></script>
+<script src="../assets/js/vendor/jspdf.umd.min.js"></script>
+<script src="../assets/js/image-gen.js"></script>
+<script src="../assets/js/pages/dashboard.js?v=5"></script>
+<script src="../assets/js/theme.js"></script>
+<script src="../assets/js/i18n.js"></script>
+<script src="../assets/js/topbar.js"></script>
+<script src="../assets/js/ui-actions.js"></script>
+</body></html>

@@ -1,0 +1,448 @@
+// Terra Tontine — schéma de données (PostgreSQL).
+// Tous les montants sont en Decimal(14,2) pour la conformité ACID des calculs financiers.
+
+generator client {
+  provider      = "prisma-client-js"
+  // "native" pour le dev local ; le moteur musl/OpenSSL 3 pour l'image Docker Alpine.
+  binaryTargets = ["native", "linux-musl-openssl-3.0.x"]
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ─────────────────────────── ENUMS ───────────────────────────
+
+enum Role {
+  MEMBRE
+  TRESORIER
+  ADMIN
+}
+
+enum CycleFrequency {
+  WEEKLY
+  BIWEEKLY
+  MONTHLY
+}
+
+enum CycleStatus {
+  DRAFT
+  ACTIVE
+  COMPLETED
+  CANCELLED
+}
+
+enum ContributionStatus {
+  PENDING
+  PAID
+  LATE
+  MISSED
+  DECLARED // paiement déclaré par le membre, en attente de validation du trésorier
+}
+
+enum LoanStatus {
+  PENDING
+  APPROVED
+  ACTIVE
+  REPAID
+  DEFAULTED
+  REJECTED
+}
+
+enum InstallmentStatus {
+  PENDING
+  PAID
+  LATE
+}
+
+enum AuctionStatus {
+  OPEN
+  CLOSED
+  AWARDED
+  CANCELLED
+}
+
+enum AidStatus {
+  REQUESTED
+  APPROVED
+  PAID
+  REJECTED
+}
+
+enum PenaltyStatus {
+  PENDING
+  PAID
+  WAIVED
+}
+
+enum TransactionType {
+  CONTRIBUTION
+  PAYOUT
+  LOAN_DISBURSEMENT
+  LOAN_REPAYMENT
+  PENALTY
+  SOLIDARITY_IN
+  SOLIDARITY_OUT
+  AUCTION_PAYMENT
+}
+
+// ─────────────────────────── UTILISATEURS ───────────────────────────
+
+model User {
+  id              String   @id @default(uuid())
+  email           String   @unique
+  passwordHash    String
+  firstName       String
+  lastName        String
+  phone           String?
+  role            Role     @default(MEMBRE)
+  reliabilityScore Int     @default(100) // Score de Fiabilité (0–100)
+  avatarUrl       String?
+  isActive        Boolean  @default(true)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  memberships   CycleMembership[]
+  contributions Contribution[]
+  loans         Loan[]
+  bids          Bid[]
+  aidClaims     AidClaim[]
+  posts         CommunityPost[]
+  comments      PostComment[]
+  penalties     Penalty[]
+  refreshTokens RefreshToken[]
+  transactions  Transaction[]
+  auditLogs     AuditLog[]
+  meetingsAttended MeetingAttendance[]
+  ballots          Ballot[]
+
+  @@index([role])
+}
+
+model RefreshToken {
+  id        String    @id @default(uuid())
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId    String
+  tokenHash String // hash du refresh token (jamais le token brut)
+  expiresAt DateTime
+  revokedAt DateTime?
+  userAgent String?
+  ip        String?
+  createdAt DateTime  @default(now())
+
+  @@index([userId])
+}
+
+// ─────────────────────────── CYCLES & CONTRIBUTIONS ───────────────────────────
+
+model Cycle {
+  id                 String         @id @default(uuid())
+  name               String
+  description        String?
+  frequency          CycleFrequency @default(MONTHLY)
+  contributionAmount Decimal        @db.Decimal(14, 2)
+  currency           String         @default("XAF")
+  startDate          DateTime
+  endDate            DateTime?
+  maxMembers         Int            @default(12)
+  status             CycleStatus    @default(DRAFT)
+  createdById        String
+  createdAt          DateTime       @default(now())
+  updatedAt          DateTime       @updatedAt
+
+  memberships   CycleMembership[]
+  contributions Contribution[]
+  auctions      Auction[]
+  penalties     Penalty[]
+
+  @@index([status])
+}
+
+model CycleMembership {
+  id               String   @id @default(uuid())
+  cycle            Cycle    @relation(fields: [cycleId], references: [id], onDelete: Cascade)
+  cycleId          String
+  user             User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId           String
+  payoutOrder      Int // ordre de réception du pot
+  hasReceivedPayout Boolean @default(false)
+  joinedAt         DateTime @default(now())
+
+  @@unique([cycleId, userId])
+  @@index([cycleId])
+}
+
+model Contribution {
+  id        String             @id @default(uuid())
+  cycle     Cycle              @relation(fields: [cycleId], references: [id], onDelete: Cascade)
+  cycleId   String
+  user      User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId    String
+  amount    Decimal            @db.Decimal(14, 2)
+  dueDate   DateTime
+  paidDate  DateTime?
+  status    ContributionStatus @default(PENDING)
+  createdAt DateTime           @default(now())
+  updatedAt DateTime           @updatedAt
+
+  @@index([userId])
+  @@index([cycleId, status])
+}
+
+// ─────────────────────────── PRÊTS & AMORTISSEMENT ───────────────────────────
+
+model Loan {
+  id           String     @id @default(uuid())
+  user         User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId       String
+  principal    Decimal    @db.Decimal(14, 2)
+  interestRate Decimal    @db.Decimal(5, 2) // taux annuel en %
+  termMonths   Int
+  purpose      String?
+  status       LoanStatus @default(PENDING)
+  approvedById String?
+  disbursedAt  DateTime?
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+
+  installments LoanInstallment[]
+
+  @@index([userId])
+  @@index([status])
+}
+
+model LoanInstallment {
+  id           String            @id @default(uuid())
+  loan         Loan              @relation(fields: [loanId], references: [id], onDelete: Cascade)
+  loanId       String
+  sequence     Int // n° d'échéance (1..termMonths)
+  dueDate      DateTime
+  principalDue Decimal           @db.Decimal(14, 2)
+  interestDue  Decimal           @db.Decimal(14, 2)
+  totalDue     Decimal           @db.Decimal(14, 2)
+  balanceAfter Decimal           @db.Decimal(14, 2)
+  paidDate     DateTime?
+  status       InstallmentStatus @default(PENDING)
+
+  @@unique([loanId, sequence])
+  @@index([loanId])
+}
+
+// ─────────────────────────── ENCHÈRES & TIRAGES ───────────────────────────
+
+model Auction {
+  id          String        @id @default(uuid())
+  cycle       Cycle         @relation(fields: [cycleId], references: [id], onDelete: Cascade)
+  cycleId     String
+  title       String
+  status      AuctionStatus @default(OPEN)
+  minBid      Decimal       @db.Decimal(14, 2)
+  startsAt    DateTime
+  endsAt      DateTime
+  winnerBidId String?       @unique
+  createdAt   DateTime      @default(now())
+
+  bids      Bid[]      @relation("AuctionBids")
+  winnerBid Bid?       @relation("WinnerBid", fields: [winnerBidId], references: [id])
+
+  @@index([cycleId])
+}
+
+model Bid {
+  id        String   @id @default(uuid())
+  auction   Auction  @relation("AuctionBids", fields: [auctionId], references: [id], onDelete: Cascade)
+  auctionId String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId    String
+  amount    Decimal  @db.Decimal(14, 2)
+  createdAt DateTime @default(now())
+
+  wonAuction Auction? @relation("WinnerBid")
+
+  @@index([auctionId])
+}
+
+// ─────────────────────────── CAISSE DE SOLIDARITÉ ───────────────────────────
+
+model SolidarityFund {
+  id        String   @id @default(uuid())
+  name      String   @default("Caisse de Secours")
+  balance   Decimal  @default(0) @db.Decimal(14, 2)
+  currency  String   @default("XAF")
+  createdAt DateTime @default(now())
+
+  claims AidClaim[]
+}
+
+model AidClaim {
+  id           String         @id @default(uuid())
+  fund         SolidarityFund @relation(fields: [fundId], references: [id], onDelete: Cascade)
+  fundId       String
+  user         User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId       String
+  amount       Decimal        @db.Decimal(14, 2)
+  reason       String
+  status       AidStatus      @default(REQUESTED)
+  decidedById  String?
+  createdAt    DateTime       @default(now())
+
+  @@index([userId])
+  @@index([status])
+}
+
+// ─────────────────────────── VIE COMMUNAUTAIRE ───────────────────────────
+
+model CommunityPost {
+  id        String   @id @default(uuid())
+  author    User     @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  authorId  String
+  title     String
+  content   String
+  pinned    Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  comments PostComment[]
+
+  @@index([authorId])
+}
+
+model PostComment {
+  id        String        @id @default(uuid())
+  post      CommunityPost @relation(fields: [postId], references: [id], onDelete: Cascade)
+  postId    String
+  author    User          @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  authorId  String
+  content   String
+  createdAt DateTime      @default(now())
+
+  @@index([postId])
+}
+
+// ─────────────────────────── SANCTIONS & CONFIGURATION ───────────────────────────
+
+model Penalty {
+  id        String        @id @default(uuid())
+  user      User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId    String
+  cycle     Cycle?        @relation(fields: [cycleId], references: [id], onDelete: SetNull)
+  cycleId   String?
+  amount    Decimal       @db.Decimal(14, 2)
+  reason    String
+  status    PenaltyStatus @default(PENDING)
+  createdAt DateTime      @default(now())
+
+  @@index([userId])
+}
+
+// Configuration globale (singleton) : paramètres de cycles & logique de sanctions.
+model AssociationConfig {
+  id                  String  @id @default(uuid())
+  defaultInterestRate Decimal @default(5) @db.Decimal(5, 2) // % annuel par défaut
+  latePenaltyAmount   Decimal @default(0) @db.Decimal(14, 2) // pénalité fixe de retard
+  gracePeriodDays     Int     @default(3) // jours de tolérance avant retard
+  defaultCurrency     String  @default("XAF")
+  updatedAt           DateTime @updatedAt
+}
+
+// ─────────────────────────── LEDGER & AUDIT ───────────────────────────
+
+// Grand livre : source de vérité pour les Rapports Financiers.
+model Transaction {
+  id        String          @id @default(uuid())
+  type      TransactionType
+  amount    Decimal         @db.Decimal(14, 2)
+  currency  String          @default("XAF")
+  user      User?           @relation(fields: [userId], references: [id], onDelete: SetNull)
+  userId    String?
+  reference String? // id de l'entité liée (cycle, prêt, enchère…)
+  note      String?
+  createdAt DateTime        @default(now())
+
+  @@index([type])
+  @@index([createdAt])
+}
+
+model AuditLog {
+  id        String   @id @default(uuid())
+  user      User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  userId    String?
+  action    String
+  entity    String?
+  entityId  String?
+  metadata  Json?
+  ip        String?
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+  @@index([entity, entityId])
+}
+
+// ─────────────────────────── ASSEMBLÉES & VOTES ───────────────────────────
+
+enum PollStatus {
+  OPEN
+  CLOSED
+}
+
+model Meeting {
+  id          String   @id @default(uuid())
+  title       String
+  description String?
+  location    String?
+  scheduledAt DateTime
+  createdById String
+  createdAt   DateTime @default(now())
+
+  attendees MeetingAttendance[]
+
+  @@index([scheduledAt])
+}
+
+model MeetingAttendance {
+  id        String   @id @default(uuid())
+  meeting   Meeting  @relation(fields: [meetingId], references: [id], onDelete: Cascade)
+  meetingId String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId    String
+  createdAt DateTime @default(now())
+
+  @@unique([meetingId, userId])
+  @@index([meetingId])
+}
+
+model Poll {
+  id          String     @id @default(uuid())
+  question    String
+  status      PollStatus @default(OPEN)
+  createdById String
+  createdAt   DateTime   @default(now())
+
+  options PollOption[]
+  ballots Ballot[]
+}
+
+model PollOption {
+  id     String @id @default(uuid())
+  poll   Poll   @relation(fields: [pollId], references: [id], onDelete: Cascade)
+  pollId String
+  label  String
+
+  ballots Ballot[]
+
+  @@index([pollId])
+}
+
+model Ballot {
+  id        String     @id @default(uuid())
+  poll      Poll       @relation(fields: [pollId], references: [id], onDelete: Cascade)
+  pollId    String
+  option    PollOption @relation(fields: [optionId], references: [id], onDelete: Cascade)
+  optionId  String
+  user      User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId    String
+  createdAt DateTime   @default(now())
+
+  @@unique([pollId, userId])
+  @@index([pollId])
+}

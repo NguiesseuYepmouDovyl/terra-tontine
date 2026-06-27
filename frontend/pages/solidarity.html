@@ -1,0 +1,294 @@
+<!-- Caisse de Secours & Solidarité - Terra Tontine -->
+<!DOCTYPE html>
+
+<html class="light" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Terra Tontine — Caisse de Secours &amp; Solidarité</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,200..900;1,7..72,200..900&amp;family=Nunito+Sans:ital,opsz,wght@0,6..12,200..1000;1,6..12,200..1000&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="../assets/css/tailwind.css"/>
+<style>
+        body { font-family: 'Nunito Sans', sans-serif; background-color: #faf6f0; color: #2e3230; line-height: 1.6; }
+        .font-headline { font-family: 'Literata', serif; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .glass-card { background: rgba(250, 246, 240, 0.7); backdrop-filter: blur(10px); border: 1px solid rgba(74, 124, 89, 0.1); }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+<link rel="stylesheet" href="../assets/css/theme.css"/>
+<script>(function(){try{if(localStorage.getItem('terra_theme')==='dark')document.documentElement.classList.add('dark');}catch(e){}})();</script>
+</head>
+<body class="bg-background text-on-background">
+<!-- SIDE NAVIGATION SHELL -->
+<terra-sidebar active="solidarity"></terra-sidebar>
+<!-- TOP APP BAR -->
+<header class="fixed top-0 right-0 w-[calc(100%-16rem)] h-16 z-40 bg-surface/80 backdrop-blur-md flex justify-between items-center px-8 shadow-sm">
+<div class="flex items-center gap-4 bg-surface-container-high px-4 py-1.5 rounded-full w-96">
+<span translate="no" class="material-symbols-outlined text-on-surface-variant">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-body-md w-full placeholder:text-on-surface-variant/60" placeholder="Rechercher membres ou transactions…" type="text"/>
+</div>
+<div class="flex items-center gap-4">
+<button class="hover:bg-surface-container-high rounded-full p-2 transition-colors relative">
+<span translate="no" class="material-symbols-outlined text-primary">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<button class="hover:bg-surface-container-high rounded-full p-2 transition-colors">
+<span translate="no" class="material-symbols-outlined text-primary">history</span>
+</button>
+<div class="w-px h-6 bg-outline-variant mx-2"></div>
+<div class="flex items-center gap-3 cursor-pointer group">
+<div class="text-right">
+<p class="text-sm font-bold text-on-surface" data-bind="userName">—</p>
+<p class="text-xs text-on-surface-variant" data-bind="userRole">—</p>
+</div>
+<div class="w-10 h-10 rounded-full overflow-hidden border-2 border-primary/20 group-hover:border-primary transition-colors">
+<img data-bind="userAvatar" class="w-full h-full object-cover" data-alt="A warm and professional portrait of a woman in her late 30s with a kind expression, wearing a natural green linen shirt, against a soft-focus background of an organic modern office with plants and warm sunlight. The lighting is soft and golden, reflecting a grounded and trustworthy personality." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAzWc90hmn9_UcyMpO1JvV98Dq-jJ8bhZHonFG8Opr6IhFmyzkON6C4odiM2yOWxas9FxuUKxddqAmAv4sI_FqA06X0i0FGpQbJ5F7Pee3O1Iyuiaj7GewIcU4mQTEJOYPPtcDVPx6JVbdotwkPS0_FqfulpqJN0BHSba1eu7hApgIrvw6qIc3FnKnHSMb2-2rHmnMjzF4xSPT60ryV4Plq0gtmT0on0ZzrGb9Nmlci6jQVu3jCfo6Y6lSFCpHXtgPugdfQ7oYlm1c"/>
+</div>
+</div>
+</div>
+</header>
+<!-- MAIN CONTENT -->
+<main class="ml-64 pt-20 pb-12 px-8 min-h-screen">
+<!-- Header & Breadcrumbs -->
+<div class="flex justify-between items-end mb-8">
+<div>
+<nav class="flex text-xs font-label text-on-surface-variant/60 gap-2 mb-2">
+<span>Finances</span> <span>/</span> <span class="text-primary font-bold">Caisse de Secours</span>
+</nav>
+<h2 class="text-3xl font-headline font-bold text-on-background">Caisse de Solidarité</h2>
+<p class="text-on-surface-variant">Gestion de l'assistance collective et du soutien d'urgence.</p>
+</div>
+<div class="flex gap-3">
+<button data-action="contribute" class="flex items-center gap-2 bg-tertiary-container text-on-tertiary-container px-6 py-2.5 rounded-xl font-bold hover:brightness-95 transition-all active:scale-95">
+<span translate="no" class="material-symbols-outlined">volunteer_activism</span>Contribution spéciale</button>
+<button data-action="request-aid" class="flex items-center gap-2 bg-primary text-on-primary px-6 py-2.5 rounded-xl font-bold hover:opacity-90 transition-all active:scale-95 shadow-lg shadow-primary/20">
+<span translate="no" class="material-symbols-outlined">volunteer_activism</span>Demander une aide</button>
+</div>
+</div>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-12 gap-6">
+<!-- Main Balance Card (Hero) -->
+<div class="col-span-12 lg:col-span-8 bg-primary rounded-xl p-8 text-on-primary relative overflow-hidden shadow-xl">
+
+<div class="relative z-10 flex justify-between h-full">
+<div class="flex flex-col justify-between">
+<div>
+<span class="bg-on-primary/10 text-on-primary/80 px-3 py-1 rounded-full text-xs font-label uppercase tracking-wider">Solde de la caisse de solidarité</span>
+<h3 class="text-5xl font-headline font-bold mt-4" id="fund-balance">—</h3>
+<p class="mt-2 text-on-primary/70 flex items-center gap-2">
+<span translate="no" class="material-symbols-outlined text-sm">trending_up</span>+12 % vs dernier cycle</p>
+</div>
+<div class="mt-12 flex gap-8">
+<div>
+<p class="text-xs text-on-primary/60 font-label">Alloué (réservé)</p>
+<p class="text-xl font-bold">3,200 FCFA</p>
+</div>
+<div>
+<p class="text-xs text-on-primary/60 font-label">Liquidités d'urgence</p>
+<p class="text-xl font-bold">11,650 FCFA</p>
+</div>
+</div>
+</div>
+<div class="hidden md:flex flex-col items-end justify-between text-right">
+<span translate="no" class="material-symbols-outlined text-6xl opacity-20">shield_moon</span>
+<div class="bg-surface/10 backdrop-blur-md p-4 rounded-xl border border-on-primary/10 w-48">
+<p class="text-[10px] uppercase font-bold text-on-primary/60 mb-2">Score d'impact social</p>
+<div class="flex items-center gap-2">
+<div class="flex-1 h-1.5 bg-on-primary/20 rounded-full overflow-hidden">
+<div class="bg-on-primary h-full" id="impact-bar" style="width:0%"></div>
+</div>
+<span class="text-sm font-bold" data-bind="impactScore">—</span>
+</div>
+<p class="text-[10px] mt-2 opacity-70 leading-tight">Calculé selon la rapidité des versements et la portée auprès des membres.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Impact Metrics -->
+<div class="col-span-12 lg:col-span-4 grid grid-rows-3 gap-4">
+<div class="bg-surface-container-low p-4 rounded-xl flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-secondary-container flex items-center justify-center text-on-secondary-container">
+<span translate="no" class="material-symbols-outlined">child_care</span>
+</div>
+<div>
+<p class="text-xs text-on-surface-variant font-label">Demandes d'aide</p>
+<p class="text-xl font-bold text-primary" data-bind="aidCount">—</p>
+</div>
+</div>
+<div class="bg-surface-container-low p-4 rounded-xl flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-tertiary-fixed-dim/20 flex items-center justify-center text-tertiary">
+<span translate="no" class="material-symbols-outlined">church</span>
+</div>
+<div>
+<p class="text-xs text-on-surface-variant font-label">Aides accordées</p>
+<p class="text-xl font-bold text-primary" data-bind="aidApproved">—</p>
+</div>
+</div>
+<div class="bg-surface-container-low p-4 rounded-xl flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-error-container/40 flex items-center justify-center text-error">
+<span translate="no" class="material-symbols-outlined">volunteer_activism</span>
+</div>
+<div>
+<p class="text-xs text-on-surface-variant font-label">Total distribué</p>
+<p class="text-xl font-bold text-primary" data-bind="aidDistributed">—</p>
+</div>
+</div>
+</div>
+<!-- Solidarity Contributions Section -->
+<div class="col-span-12 lg:col-span-5 bg-surface-container p-6 rounded-xl shadow-sm">
+<div class="flex items-center justify-between mb-6">
+<h4 class="font-headline font-bold text-lg">Demandes d'aide récentes</h4>
+<button class="text-primary text-sm font-bold hover:underline">Tout voir</button>
+</div>
+<div class="space-y-4" id="claims-list">
+<div class="p-4 bg-surface rounded-xl border border-outline-variant/30 flex items-center gap-4 transition-transform hover:scale-[1.01] cursor-pointer">
+<div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+<span translate="no" class="material-symbols-outlined">favorite</span>
+</div>
+<div class="flex-1">
+<p class="text-sm font-bold">Fonds éducation</p>
+<p class="text-xs text-on-surface-variant">15 contributeurs cette semaine</p>
+</div>
+<div class="text-right">
+<p class="font-bold">1,200 FCFA</p>
+<div class="w-16 h-1 bg-primary/20 rounded-full mt-1">
+<div class="bg-primary h-full w-[60%]"></div>
+</div>
+</div>
+</div>
+<div class="p-4 bg-surface rounded-xl border border-outline-variant/30 flex items-center gap-4 transition-transform hover:scale-[1.01] cursor-pointer">
+<div class="w-10 h-10 rounded-full bg-tertiary/10 flex items-center justify-center text-tertiary">
+<span translate="no" class="material-symbols-outlined">home</span>
+</div>
+<div class="flex-1">
+<p class="text-sm font-bold">Cagnotte logement</p>
+<p class="text-xs text-on-surface-variant">Cagnotte mensuelle récurrente</p>
+</div>
+<div class="text-right">
+<p class="font-bold">850 FCFA</p>
+<div class="w-16 h-1 bg-tertiary/20 rounded-full mt-1">
+<div class="bg-tertiary h-full w-[45%]"></div>
+</div>
+</div>
+</div>
+<div class="p-4 bg-primary-fixed/30 rounded-xl flex items-center gap-4 border border-primary/20 group cursor-pointer">
+<span translate="no" class="material-symbols-outlined text-primary">add_circle</span>
+<p class="text-sm font-bold text-primary">Créer une cause solidaire</p>
+</div>
+</div>
+</div>
+<!-- Payout History Table -->
+<div class="col-span-12 lg:col-span-7 bg-surface-container p-6 rounded-xl shadow-sm overflow-hidden">
+<div class="flex items-center justify-between mb-6">
+<h4 class="font-headline font-bold text-lg">Versements solidaires récents</h4>
+<div class="flex gap-2">
+<span class="bg-surface text-on-surface-variant px-3 py-1 rounded-full text-xs font-label cursor-pointer border border-outline-variant/30 hover:bg-primary-fixed">Naissances</span>
+<span class="bg-surface text-on-surface-variant px-3 py-1 rounded-full text-xs font-label cursor-pointer border border-outline-variant/30 hover:bg-primary-fixed">Deuil</span>
+</div>
+</div>
+<div class="overflow-x-auto hide-scrollbar">
+<table class="w-full text-left">
+<thead>
+<tr class="text-xs text-on-surface-variant uppercase font-label tracking-widest border-b border-outline-variant/30">
+<th class="pb-3 font-normal">Bénéficiaire</th>
+<th class="pb-3 font-normal">Motif</th>
+<th class="pb-3 font-normal">Date</th>
+<th class="pb-3 font-normal text-right">Montant</th>
+</tr>
+</thead>
+<tbody class="text-sm" id="distributions-tbody">
+<tr class="border-b border-outline-variant/10 hover:bg-surface-container-high/50 transition-colors group">
+<td class="py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Close up face of a smiling elderly man with deep wrinkles and bright eyes, wearing a simple knitted beige sweater. The lighting is natural and warm, soft afternoon sun coming through a window, emphasizing a life well-lived and community belonging. Earthy color palette." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB7icRb18keN0Avu8UYza_tfDfinUgQ56xaksFV7VRPfOx-EzTbvLZXjKgG6pFZhzCU9sWVuOHVSLdym0GD57pzz-2igw7d4DZUkpI4lajr-ENizEGyowKcQl-X58FpCMC5JZmz9Mt1CrgXY94ZPtGsvegSANrF_lGGGBTMbw9kUUHbBWGvoBFdIEP2XUl3iJH5hDmzKYdQywB6dh6XEuny7FlaT1KsQsF0eflZGj8KLUKHWYXnosM6JiwIl1HXk9MyIRzV-KQ05I0"/>
+</div>
+<span class="font-bold">Jean Kouassi</span>
+</div>
+</td>
+<td class="py-4">
+<span class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container text-[10px] font-bold uppercase">Cadeau de mariage</span>
+</td>
+<td class="py-4 text-on-surface-variant">Oct 12, 2023</td>
+<td class="py-4 text-right font-headline font-bold">500 FCFA</td>
+</tr>
+<tr class="border-b border-outline-variant/10 hover:bg-surface-container-high/50 transition-colors group">
+<td class="py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Portrait of a young woman with a serene expression, dark hair tied back in a loose bun, wearing a charcoal grey linen blouse. Soft, diffused lighting that creates a respectful and quiet mood. Warm neutral tones and organic textures in the background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDMacN3Y9ZJFzt0wm8cxdjuLm5kVALy6-qosrPe4gcOrujT0KePf5ER-8aMwKCCOgd3G9x_rOVe8E2zlbzsWXJBYt7uy10i2tZJ-wZv-MwcwEbC3vTNxNSYLrDXDoapVjdETVBfH6-v_2j2Sbi17D-gNQD1Gwy-OZ-UNcrgpk3C2bXy8zyu3QdJdbQ6ORAhwf7Aq7rxGQ3TOtZrGmMdhu6SuE40ABsMLoi0NDfhkOeXu-v87YikK68TMErXeZsrkJfhIRn5JAX1kpI"/>
+</div>
+<span class="font-bold">Amina Diallo</span>
+</div>
+</td>
+<td class="py-4">
+<span class="px-2 py-0.5 rounded-full bg-error-container text-error text-[10px] font-bold uppercase">Soutien deuil</span>
+</td>
+<td class="py-4 text-on-surface-variant">Oct 08, 2023</td>
+<td class="py-4 text-right font-headline font-bold">1,200 FCFA</td>
+</tr>
+<tr class="border-b border-outline-variant/10 hover:bg-surface-container-high/50 transition-colors group">
+<td class="py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Candid photograph of a middle-aged man with a friendly, open smile, wearing a forest green polo shirt. He is standing in a lush garden with sunlight dappled across his face. The vibe is earthy, warm, and communal. Natural skin textures and soft focused foliage." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDpWjpNfh-cvk0jjK-kWGBkU7SdQNieNOex-3KE1FLYKUJatMBFIoNwOHe4uZ51yKVcIsFuDQzXrUsaTPiUz5bowPwceYHPwUTn3LTSEaMeJV60qugQg4AdXKPlRrV9eEhp67Av_PM5FQGI8LkUNg_XibtGtBjc3fFBS0rXFlCdi9EgLu9quqnMSVciokRYP-ZzJTY5bl7yThy7UHPQ4IjFdq3VYBj96ddu5rWzPwtDMACdBlPXX30lb55Se8Z_6p5v70r_XCeuW2I"/>
+</div>
+<span class="font-bold">Samuel Peters</span>
+</div>
+</td>
+<td class="py-4">
+<span class="px-2 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed-variant text-[10px] font-bold uppercase">Newborn Arrival</span>
+</td>
+<td class="py-4 text-on-surface-variant">Oct 01, 2023</td>
+<td class="py-4 text-right font-headline font-bold">300 FCFA</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Bottom Asymmetric Callout -->
+<div class="col-span-12 bg-tertiary text-on-tertiary rounded-xl p-8 flex flex-col md:flex-row items-center justify-between gap-8 mt-4">
+<div class="max-w-xl">
+<h4 class="font-headline font-bold text-2xl mb-2">Bâtissons un avenir collectif</h4>
+<p class="text-on-tertiary/80 text-sm">La Caisse de Solidarité de Terra Tontine va bien au-delà de la simple épargne. C'est le filet de sécurité de notre communauté : aucun membre ne traverse seul les moments clés de la vie. Chaque contribution renforce les racines de notre groupe.</p>
+</div>
+<div class="flex flex-col items-center">
+<div class="flex -space-x-3 mb-4">
+<img class="w-10 h-10 rounded-full border-2 border-tertiary object-cover" data-alt="Portrait of a smiling young woman with warm lighting and earthy tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBFcp9s1eeGX4SQl0PKJsyjMWEb-lXPPxPI3Sw8d6CXO3XmCV1XtIOsagMQnFI-0xdTLpQNTTr8XZYZXFSKlKsjDuKrVqdA1SAtPnyoGuYspjzg1d04QZ7hrT2DqTgammoFmDlu2DUDINaU0zcjgAn6qlzYw-kq2xsSUzak7GWBSIh3YeFVGUZehmFYRdgY4s7UzxjCfzN4wwQYEMQQtjK1rOZyt6OLyLksINRqhnLUn4GiS2hm0K0qKSwXw08AUtFll5PLW2txKFk"/>
+<img class="w-10 h-10 rounded-full border-2 border-tertiary object-cover" data-alt="Portrait of an older man with a friendly expression and natural lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD6tXiOJNT3Hq67M1YEQ9GPVDMjcIsjWSssiRmA_ihKihnYsMFK_NnAr5-Rkii59Wx8wn7Df9M8LPEenvto1EGMZIIvBdevpPnM9-XUhip58fSuEhfv4ElThQ8jPwCYJwMKZy9Oa1Ts580jTIiiBQyKb13Dehgw11TnYhf6F5YlpyfgzfkdhTB1Ls50bL9V5pbA7dnOlBo5lYylRd5DW5Ft4MYTd6iElVWpueSwRjmed0WMlgD55-IxrJig2tT7ZgMdIxE-9FxdOcs"/>
+<img class="w-10 h-10 rounded-full border-2 border-tertiary object-cover" data-alt="Portrait of a woman wearing a green headscarf with soft sunlight." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA3f6JCuFUO9tf7sw9GmZ2YGZ2IlLydNnaOWMLl9GHEf0Rb7rrG97G4hVtcbUhxq0sjFMzpugNRG8VR6vEJEL5tZJkE_z0g-LfbQUG9cNEFMmilywpvFfKwOnKLbqt0QNSug5GAGL2kQFENV01QuqqmfdqjqJvfGUo_Tk-fC52-M0IjYFG5WxaTClHysfa1y1ib3OfrFYJWXLbN7K3ZG5i_M2mxKO_8nNeoJRs0SDh2yTJWGZdsOSwcmazI6xwtOG2cMYEd0rim6OE"/>
+<div class="w-10 h-10 rounded-full bg-on-tertiary/20 border-2 border-tertiary flex items-center justify-center text-[10px] font-bold" id="solidarity-members">—</div>
+</div>
+<button data-action="goto-settings" class="bg-surface text-tertiary px-8 py-3 rounded-full font-bold hover:bg-primary-fixed transition-colors">Ajuster les règles</button>
+</div>
+</div>
+</div>
+</main>
+<!-- Determined as SUPPRESSED for this specific transactional/report view per instructions -->
+<script src="../assets/js/api/client.js"></script>
+<script src="../assets/js/components/sidebar.js"></script>
+<script src="../assets/js/pages/solidarity.js?v=3"></script>
+<script>
+        // Micro-interaction for balance hover
+        const mainCard = document.querySelector('.bg-primary.col-span-12');
+        if(mainCard) {
+            mainCard.addEventListener('mousemove', (e) => {
+                const rect = mainCard.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                mainCard.style.setProperty('--mouse-x', `${x}px`);
+                mainCard.style.setProperty('--mouse-y', `${y}px`);
+            });
+        }
+    </script>
+<script src="../assets/js/theme.js"></script>
+<script src="../assets/js/i18n.js"></script>
+<script src="../assets/js/topbar.js"></script>
+<script src="../assets/js/ui-actions.js"></script>
+</body></html>

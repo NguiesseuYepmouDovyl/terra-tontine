@@ -1,0 +1,259 @@
+<!-- Enchères et Tirages - Terra Tontine -->
+<!DOCTYPE html>
+
+<html class="light" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Terra Tontine — Enchères et Tirages</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,200..900;1,7..72,200..900&amp;family=Nunito+Sans:ital,opsz,wght@0,200..1000;1,200..1000&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind -->
+<link rel="stylesheet" href="../assets/css/tailwind.css"/>
+<style>
+        body { font-family: 'Nunito Sans', sans-serif; line-height: 1.6; }
+        h1, h2, h3, .font-headline { font-family: 'Literata', serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .draw-animation-circle {
+            transition: transform 3s cubic-bezier(0.15, 0, 0.15, 1);
+        }
+        .glass-card {
+            background: rgba(250, 246, 240, 0.7);
+            backdrop-filter: blur(10px);
+        }
+    </style>
+<link rel="stylesheet" href="../assets/css/theme.css"/>
+<script>(function(){try{if(localStorage.getItem('terra_theme')==='dark')document.documentElement.classList.add('dark');}catch(e){}})();</script>
+</head>
+<body class="bg-background text-on-background min-h-screen">
+<!-- SideNavBar (Shared Component) -->
+<terra-sidebar active="auctions"></terra-sidebar>
+<!-- TopAppBar (Shared Component) -->
+<header class="fixed top-0 right-0 w-[calc(100%-16rem)] h-16 z-40 bg-surface/80 backdrop-blur-md flex justify-between items-center px-8 shadow-sm">
+<div class="flex items-center bg-surface-container-high rounded-full px-4 py-1.5 w-96">
+<span translate="no" class="material-symbols-outlined text-on-surface-variant mr-2">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-sm w-full placeholder:text-on-surface-variant/60" placeholder="Rechercher un membre ou un cycle..." type="text"/>
+</div>
+<div class="flex items-center gap-4">
+<button class="hover:bg-surface-container-high rounded-full p-2 transition-colors relative">
+<span translate="no" class="material-symbols-outlined text-primary">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<button class="hover:bg-surface-container-high rounded-full p-2 transition-colors">
+<span translate="no" class="material-symbols-outlined text-primary">history</span>
+</button>
+<div class="h-8 w-px bg-outline-variant/30 mx-2"></div>
+<div class="flex items-center gap-3">
+<div class="text-right hidden sm:block">
+<p class="text-sm font-bold leading-none" data-bind="userName">—</p>
+<p class="text-xs text-on-surface-variant" data-bind="userRole">—</p>
+</div>
+<img data-bind="userAvatar" class="w-10 h-10 rounded-full border-2 border-primary-fixed object-cover" data-alt="A warm, professional portrait of a West African man in his late 40s, wearing a subtle earth-toned linen shirt. The background is a soft-focus interior of a modern, eco-friendly community center with wooden textures and plants. The lighting is warm and natural, suggesting integrity and community leadership." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBCps2dLFNGVlgTLfUSlc_6qOSl-yVPQxt9fioe7HIHlhUnh6LqqlAjgf_nsbbMnaxuNF0um6twy6YAkQapy3I3dYXU6w5F7CCB0eSwurGIJx5eECa37d2qPG8LZvXlFf_TbX6V8gE2nBc-5C-u8vUy9Xu5IzHUZM9yeSyUKcG8eXRmUswuSLlwi89Hj_265buFnvhDQKq40zbpfe_6HhGgX1xH6E3nSqVaJZi-YGueiP07ifg-zdRWDBr_HUH6lMezOBvf41Vt8VI"/>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="ml-64 pt-24 px-8 pb-12">
+<!-- Header Section -->
+<section class="mb-10">
+<div class="flex items-center gap-2 text-primary mb-2">
+<span translate="no" class="material-symbols-outlined text-sm">auto_awesome</span>
+<span class="text-sm font-bold tracking-wider uppercase">Cycle Mensuel : "Éclat Solaire"</span>
+</div>
+<div class="flex justify-between items-end">
+<div>
+<h2 class="text-4xl font-headline font-bold text-on-background">Enchères et Tirages</h2>
+<p class="text-on-surface-variant max-w-2xl mt-2 text-lg">
+                        Sélection du bénéficiaire pour le mois de Novembre. Participez à l'enchère pour une réception anticipée ou attendez le tirage au sort transparent.
+                    </p>
+</div>
+<div class="bg-primary-fixed p-6 rounded-xl flex flex-col items-center shadow-sm">
+<span class="text-xs font-bold text-primary mb-1 uppercase tracking-widest">Pot Actuel</span>
+<span class="text-3xl font-headline font-black text-on-primary-fixed" id="auction-pot">—</span>
+</div>
+</div>
+</section>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+<!-- Live Bidding Section (Asymmetric Large Card) -->
+<div class="lg:col-span-7 bg-surface-container rounded-xl p-8 shadow-sm border border-outline-variant/20 relative overflow-hidden">
+<!-- Background Decoration -->
+<div class="absolute top-0 right-0 -mt-10 -mr-10 w-40 h-40 bg-primary/5 rounded-full blur-3xl"></div>
+<div class="flex justify-between items-start mb-8 relative z-10">
+<div>
+<div class="flex items-center gap-2 mb-1">
+<span class="flex h-2 w-2 rounded-full bg-error animate-pulse"></span>
+<span class="text-xs font-bold text-error uppercase tracking-tighter">En direct</span>
+</div>
+<h3 class="text-2xl font-headline font-bold">Enchères Prioritaires</h3>
+<p class="text-sm text-on-surface-variant">Les frais d'enchères sont redistribués au pot commun.</p>
+</div>
+<div class="text-right">
+<p class="text-xs text-on-surface-variant mb-1">Temps restant</p>
+<div class="flex gap-2">
+<div class="bg-on-background text-background px-3 py-1 rounded-md font-bold text-xl">04</div>
+<span class="font-bold text-xl">:</span>
+<div class="bg-on-background text-background px-3 py-1 rounded-md font-bold text-xl">12</div>
+</div>
+</div>
+</div>
+<!-- Bidding List -->
+<div class="space-y-4 mb-8" id="bid-list">
+<!-- Current High Bid (fallback statique, remplacé par auctions.js) -->
+<div class="bg-primary-container/30 border border-primary/20 rounded-xl p-4 flex justify-between items-center transition-all">
+<div class="flex items-center gap-4">
+<img class="w-12 h-12 rounded-full object-cover" data-alt="Close up avatar of a smiling young woman with braided hair, soft warm lighting, earthy background colors consistent with the Terra brand. Natural skin textures and professional lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDKUAZjQ-_5RsJw_DOECiX9uXOKTdCeHymFuXN020Wu4rbuigSr3EKPDUkK-sTV-3scI3jmgtozrsbSQKu5NUA3bhibKLgiGTr2Cwx5KWs6ouNpZjLCw4Yd7KPoL_A2TqmC9IzZUUUXdhe8CDWeNXKZpeVsSTZ1XjH3E9ssa00Vy6wMiy2Z-0lk47FxLwMONBrojMnKdcRfNk4rT4zFoGTBT4c6cicg83LAt9kXmk8j3GyKFVLDigLtXWlx4ymoAXIzxMJpUXqwais"/>
+<div>
+<p class="font-bold">Fatou K.</p>
+<p class="text-xs text-on-surface-variant">Enchère actuelle</p>
+</div>
+</div>
+<div class="text-right">
+<p class="text-2xl font-headline font-bold text-primary">150 FCFA</p>
+<p class="text-[10px] text-on-surface-variant">Il y a 2 min</p>
+</div>
+</div>
+<!-- Previous Bid -->
+<div class="bg-surface/50 border border-outline-variant/30 rounded-xl p-4 flex justify-between items-center opacity-70">
+<div class="flex items-center gap-4">
+<img class="w-10 h-10 rounded-full object-cover" data-alt="Avatar of a man in a modern traditional tunic, soft warm indoor lighting, friendly expression, professional photography style, consistent with earth tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA-B9yaw3PMb6ba67ToYgVS9yzgVO6jaM368fORILWO7b9Alo9VNSlMX8YhTvea4JTO5hhrT9N4GpG_FSFHJm-gVHMmBMtAj-XdmVUh6a3tw38mWaBSLSRVa2OZj3c58DhPg2BTKhT2KrNkAShGxxrsxSuCTtFdShyBcHXkHq0GsfYk3rh4e37-ij9FuM-9vsnRuSBWZXEvl35_IPL2hAwsAcJqYseA--vp4Z0o1V4cWvWOFoz-2Q7MQRunIIuNMdx87kvSCss36U8"/>
+<div>
+<p class="font-bold">Jean-Pierre M.</p>
+<p class="text-xs text-on-surface-variant">Enchère précédente</p>
+</div>
+</div>
+<div class="text-right">
+<p class="text-xl font-headline font-semibold">120 FCFA</p>
+</div>
+</div>
+</div>
+<!-- Bid Interaction -->
+<div class="bg-surface-container-highest p-6 rounded-xl">
+<p class="text-sm font-bold mb-4">Votre offre pour ce mois :</p>
+<div class="flex gap-3">
+<div class="flex-grow relative">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant font-bold text-xs">FCFA</span>
+<input id="bid-amount" class="w-full bg-surface border-outline-variant rounded-xl py-3 pl-14 pr-4 focus:ring-primary focus:border-primary" placeholder="160" type="number"/>
+</div>
+<button id="bid-submit" class="bg-primary text-on-primary px-8 py-3 rounded-xl font-bold shadow-md hover:shadow-lg transition-all active:scale-95">
+                            Placer l'enchère
+                        </button>
+</div>
+<p class="text-[11px] text-on-surface-variant mt-3 italic text-center">
+                        * Les enchères sont déduites de votre futur pot ou ajoutées à votre contribution actuelle.
+                    </p>
+</div>
+</div>
+<!-- Transparent Draw Section -->
+<div class="lg:col-span-5 flex flex-col gap-6">
+<!-- Draw Visualization -->
+<div class="bg-tertiary-fixed text-on-tertiary-fixed rounded-xl p-8 shadow-sm flex flex-col items-center text-center relative overflow-hidden">
+<!-- Animation Placeholder -->
+<div class="relative w-48 h-48 mb-6">
+
+<div class="absolute inset-0 flex items-center justify-center">
+<div class="w-32 h-32 border-4 border-tertiary/20 rounded-full flex items-center justify-center animate-spin" style="animation-duration: 8s;">
+<span translate="no" class="material-symbols-outlined text-4xl text-tertiary">casino</span>
+</div>
+</div>
+<!-- Drawing indicator -->
+<div class="absolute -bottom-2 left-1/2 -translate-x-1/2 bg-on-tertiary-fixed text-tertiary-fixed px-3 py-1 rounded-full text-xs font-bold tracking-widest uppercase">
+                            Aléatoire
+                        </div>
+</div>
+<h3 class="text-2xl font-headline font-bold mb-2">Tirage au Sort</h3>
+<p class="text-sm opacity-80 mb-6">Prévu après la clôture des enchères si aucun gagnant prioritaire n'est désigné.</p>
+<div class="w-full bg-tertiary-container/30 rounded-xl p-4 border border-tertiary/20">
+<div class="flex justify-between items-center mb-2">
+<span class="text-xs font-bold uppercase">Membres éligibles</span>
+<span class="text-xs font-bold">8 / 12</span>
+</div>
+<div class="flex -space-x-2">
+<img class="w-8 h-8 rounded-full border-2 border-tertiary-fixed object-cover" data-alt="Portrait of a young person in a creative workshop environment, soft natural lighting, warm color palette." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBN362IIdVNQC8fXkoYKFiG4xrSvT6vGi-Vw6BfnFzfOhzNa5UUvayIszWChKj1KPLpLAP-ZEoVvaNkxdVpIoPg7lqRP-zIfZNJyAZGTaDKEKqFRfVdhvI-EtPVAY9YaAj4xIZsBoQbQOVFwqhMqNrbobwcYcBex2rxpaZCBloOh3vhW1DWPc0oM6uD8DHXZj56qHUeBg6IJfD0gbZXEWtkqQV_9BtOAt5xXxRCHiszxayZMuLL2qAwVawFgQD77BY2KZ4yL3hosA4"/>
+<img class="w-8 h-8 rounded-full border-2 border-tertiary-fixed object-cover" data-alt="Portrait of an older woman with glasses in a library, warm morning sun, earth tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAriPeJ40srzPgHipfPmFo2bw1BEVS5xhOqw4mTvOVvXP5SVpifEoltWzUeVtR2xsL83mCGuA-VnuJeQ6KEPvgODtZhkRulYdr_stBXanc9SMjfwALIV9IYKBl4GVl39wxH819HoO_bBaIh9-f342fJkxnbNDS6BtVid1pxoKKifYDnX_HfLKmojoUDQuNILVl2TQGahQ0Tx3B3WIlwKuH6trhKndakOlQeG3pEOMFj1AZNFvmBSD_5QeCGHcpkcb9z6iJI2Ci8qKQ"/>
+<img class="w-8 h-8 rounded-full border-2 border-tertiary-fixed object-cover" data-alt="Portrait of a smiling young man in a minimalist cafe, warm evening lighting, organic textures." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAgV0Uf9oPaqCDC1cUFbAm815iDXPZzFR4Pigw7SklhU65mWYEL9C3yacVdDIn5s048Vrzt7QtW3oi6Zh2M0m8eKRj6CRm-xP_whauN4P81P_bZxgRoN4e68kYnPfiDhjzCIFD4cjnSdlIlKRt7UekLZeDz4m4U4CVBqdMgrpOfsCi9T6hpKHQsA3hCixA92j1z7T2GYWEMu_Y0JwG-ELE-nxBU1rA9haeXSFFs5uRWndRO7s0elf9LmBc-B9YAYP2PP9PoADp4c2k"/>
+<div class="w-8 h-8 rounded-full border-2 border-tertiary-fixed bg-tertiary text-on-tertiary flex items-center justify-center text-[10px] font-bold">+5</div>
+</div>
+</div>
+</div>
+<!-- Trust Badge / Rules -->
+<div class="bg-surface-container-low border border-outline-variant/30 rounded-xl p-6">
+<div class="flex items-start gap-4">
+<div class="bg-primary-fixed p-3 rounded-full">
+<span translate="no" class="material-symbols-outlined text-primary">verified_user</span>
+</div>
+<div>
+<h4 class="font-bold text-sm">Algorithme de Confiance Terra</h4>
+<p class="text-xs text-on-surface-variant mt-1 leading-relaxed">
+                                Notre système de tirage utilise la technologie blockchain pour garantir une transparence totale et une impartialité mathématique.
+                            </p>
+<a class="text-xs text-primary font-bold mt-2 inline-block hover:underline" href="#">Vérifier le code source →</a>
+</div>
+</div>
+</div>
+</div>
+<!-- Participants Status (Full Width Bottom) -->
+<div class="lg:col-span-12 bg-white/50 border border-outline-variant/20 rounded-xl p-8">
+<div class="flex justify-between items-center mb-6">
+<h3 class="text-xl font-headline font-bold">Statut des Membres ce Mois</h3>
+<button class="text-sm font-bold text-primary flex items-center gap-1 hover:underline">
+<span translate="no" class="material-symbols-outlined text-sm">download</span>
+                        Rapport de cycle
+                    </button>
+</div>
+<div id="auction-members" class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
+<!-- Member Card 1 -->
+<div class="bg-surface p-4 rounded-xl border border-outline-variant/10 text-center flex flex-col items-center">
+<img class="w-12 h-12 rounded-full mb-3 grayscale" data-alt="Small avatar of a smiling participant, warm earthy colors." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCJFPJByNZYPXqfUXskHSBTXWoTlDMNqWQ4j5QGlmhPYAovizBuOTL23BjFiEBeJbOmM2gCdMR2hOihqzllUgmrXSuAGl1lqNlOOqfLutkh1vnVgB8MdYXb1Gt1MlzoWQszRvMBWHtFMZhghe5P2uVZuzR5NeEurXS0F_SHoOCfVKD7rJW96O5CQ-R08u1rR3T12Qbm_OiQMBbYlbGGtXtzfKe43axllXe6rW2RM7rtPaChtZxolfL0Ai7IKS0cHyoYNTAYnWr37f0"/>
+<p class="font-bold text-sm">Amadou D.</p>
+<span class="text-[10px] bg-secondary-fixed text-on-secondary-container px-2 py-0.5 rounded-full mt-1">Déjà servi</span>
+</div>
+<!-- Member Card 2 -->
+<div class="bg-surface p-4 rounded-xl border border-outline-variant/10 text-center flex flex-col items-center">
+<img class="w-12 h-12 rounded-full mb-3" data-alt="Small avatar of a smiling participant, warm earthy colors." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA4_0rwZjM3yis2_o_MxQqW5Bk8ed0okmlMFEnJFSUZN4aO-xANHC4FTHVbWP0WJqyL44n33KDwLMGJ8g5iqmI0UfzZRD4st-VPLy2bl1bcdpY_K32ZlO_KQaaffUV0kH0s4AnT7yFs2xGv1Q40dPZ7J9kiwLIunhmkhRuTA3JsT__SPqelzTQ1eQEm1kMAlOlKAZiQPWnBb603vFHK25iSX9mCDczHtRvrKZpD0NXZWdjEoexOi5yFptl-qI_fOzRJYp7tqKM6otU"/>
+<p class="font-bold text-sm">Fatou K.</p>
+<span class="text-[10px] bg-primary-fixed text-primary px-2 py-0.5 rounded-full mt-1">Éligible</span>
+</div>
+<!-- Member Card 3 -->
+<div class="bg-surface p-4 rounded-xl border border-outline-variant/10 text-center flex flex-col items-center border-primary/40 ring-1 ring-primary/20">
+<img class="w-12 h-12 rounded-full mb-3 ring-2 ring-primary ring-offset-2" data-alt="Small avatar of a smiling participant, warm earthy colors." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDCIlxb4yTA961Hac8nHvhE2zuGXRfbmV7ftYR5fQmFBZxVtovbSzZkAgrjFiCsss0UVExwQSNARxw2I5dlI9EzOwNgUhWQrZr-a4bA481MlKIJEHTfbSgXBXRhsdsK8wxqb8PLPKLINhEptpZl_VrpU1Z-_8KT7XRlysoslAXD3SNqREtt_uO1TuT7KHH_iyQ1IPCUUCkbSLSrZMdOMdVCa5eQ6A6efe8RfH9XWpyeMud3E69ujynG-YRHRW1hSm-GHkVW5Og4bMM"/>
+<p class="font-bold text-sm">Jean-Pierre M.</p>
+<span class="text-[10px] bg-primary text-on-primary px-2 py-0.5 rounded-full mt-1">Enchérisseur</span>
+</div>
+<!-- Member Card 4 -->
+<div class="bg-surface p-4 rounded-xl border border-outline-variant/10 text-center flex flex-col items-center">
+<img class="w-12 h-12 rounded-full mb-3" data-alt="Small avatar of a smiling participant, warm earthy colors." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDPxBWuveXoCZjNAHja6Kv_G4t42lpO7wHSMFsZRRLxC_aSHcUSxThVW8z_P8rmB628DiS2WqmG9j7_3gw7ZKdi-D8vMDJUgrlzoT-UI7PcYDwtdUjn8LTSvraFEY3wShFhtZ6PmhTazm7UiqXAIdxXC1W0PzXzVP1HaE6_VcONOjFf-KhLT7zfgQasVNNk_MVJQVSWLzWlnwHy77xMnzMBMm8bR4yCoGTzTmtV53e2SNUZb1JcoC0m44qjgxp0d3EKghwHUeuumJM"/>
+<p class="font-bold text-sm">Sarah L.</p>
+<span class="text-[10px] bg-primary-fixed text-primary px-2 py-0.5 rounded-full mt-1">Éligible</span>
+</div>
+<!-- Member Card 5 -->
+<div class="bg-surface p-4 rounded-xl border border-outline-variant/10 text-center flex flex-col items-center opacity-60">
+<img class="w-12 h-12 rounded-full mb-3" data-alt="Small avatar of a smiling participant, warm earthy colors." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD2Hj4u1-oTzwKodx1ZBI4NgmKmpNl9nZ7IgZGB41HjOqlTnF88sXnTm9qfRSejipxqVg1_cwqDrtmOLmpPp_griDK-BBkVy6JlAXgyvRKrUbSVhJmLgWiuhfWWPI5OZv5a8jzWy1CSfGY9wnpKHiubDrmT6tq-joT-AkmxUuw9jO77M2_xCMOf4v2MowfHc1hZP-yhw5fqwV8LYg3s0vzIb4YqITt-jfk0-DmxqGI3bAdOZTpoJ8ttolK9bZ1RnPIo483xohM23R0"/>
+<p class="font-bold text-sm">Marc O.</p>
+<span class="text-[10px] bg-error-container text-on-error-container px-2 py-0.5 rounded-full mt-1">En retard</span>
+</div>
+<!-- Member Card 6 -->
+<div class="bg-surface p-4 rounded-xl border border-outline-variant/10 text-center flex flex-col items-center">
+<img class="w-12 h-12 rounded-full mb-3" data-alt="Small avatar of a smiling participant, warm earthy colors." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBfL6fEd-0HQMGU8hGYeObbutX6Rj-sllyPLTb3es6zpZAPwfXdOTcO8IuqJCn0Fh7ESlDimaCiLnRJu8Nf6zI7A8bvL3cJLA7n2FFnLaumrIImPQfQ21wIvESYG_FAyTWtSxSWJSvd0U5RaxLzBT4qzEc52E53HikZ1EmvOMI7PbX4ksJZZRgs4wch3CgX6OY4A-236XADEfuku8v5LUHkli7lqp68wycA6e7VEoWDU0_5lUoXYOinDDdJ3g-G-syFCGdqY5xEk1g"/>
+<p class="font-bold text-sm">Yasmine T.</p>
+<span class="text-[10px] bg-primary-fixed text-primary px-2 py-0.5 rounded-full mt-1">Éligible</span>
+</div>
+</div>
+</div>
+</div>
+</main>
+<script src="../assets/js/api/client.js"></script>
+<script src="../assets/js/components/sidebar.js"></script>
+<script src="../assets/js/pages/auctions.js?v=2"></script>
+<script src="../assets/js/theme.js"></script>
+<script src="../assets/js/i18n.js"></script>
+<script src="../assets/js/topbar.js"></script>
+<script src="../assets/js/ui-actions.js"></script>
+</body></html>

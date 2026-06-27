@@ -1,0 +1,22 @@
+# Dependencies
+node_modules/
+
+# Build output
+backend/dist/
+
+# Environnement
+.env
+*.local
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Artefacts de dev (captures, maquettes brutes, sorties de test)
+Capture/
+TeraTontine Design.txt
+scripts/e2e/shots/

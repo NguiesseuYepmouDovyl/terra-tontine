@@ -1,0 +1,211 @@
+<!-- Mon Profil - Terra Tontine -->
+<!DOCTYPE html>
+
+<html class="light" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Member Profile - Terra Tontine</title>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,200..900;1,7..72,200..900&amp;family=Nunito+Sans:ital,wght@0,200..1000;1,200..1000&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="../assets/css/tailwind.css"/>
+<style>
+        body { font-family: 'Nunito Sans', sans-serif; background-color: #faf6f0; }
+        h1, h2, h3, h4 { font-family: 'Literata', serif; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .soft-shadow { shadow: 0 4px 20px rgba(46, 50, 48, 0.06); }
+    </style>
+<link rel="stylesheet" href="../assets/css/theme.css"/>
+<script>(function(){try{if(localStorage.getItem('terra_theme')==='dark')document.documentElement.classList.add('dark');}catch(e){}})();</script>
+</head>
+<body class="bg-background text-on-surface">
+<!-- SideNavBar (Execution from JSON) -->
+<terra-sidebar active=""></terra-sidebar>
+<!-- TopAppBar (Execution from JSON) -->
+<header class="fixed top-0 right-0 w-[calc(100%-16rem)] z-40 flex justify-between items-center px-6 py-3 bg-surface-container-low dark:bg-surface-container shadow-sm">
+<div class="md:hidden">
+<span translate="no" class="material-symbols-outlined text-primary">menu</span>
+</div>
+<div class="hidden md:block">
+<h1 class="font-headline text-2xl font-bold text-primary">Terra Tontine</h1>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-4">
+<span translate="no" class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:bg-surface-variant/50 p-2 rounded-full transition-colors active:scale-95">notifications</span>
+</div>
+<div class="flex items-center gap-3 ml-2">
+<img data-bind="userAvatar" class="w-10 h-10 rounded-full object-cover ring-2 ring-primary-fixed" data-alt="A portrait of Elena Rossi, a middle-aged woman with a warm, kind smile and gentle eyes. She has wavy chestnut hair and wears an organic linen shirt in a soft sage green. The background is a softly blurred garden setting with warm, golden hour sunlight filtering through lush foliage, perfectly matching the Terra organic design aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBDm_fdpDB4A0CQDfxuONCQnBHnUtt5_n5PAg09rwvk4SYQJCalACrXShB1IUrtP9qutFHwt8uR8s8FgcVVJ-DmRoGUf4cXCQviH1mJjWq_PgIYj1368G6xIFSivkVCLVZ_kiLFml_j88i83tTq5eb1uOs3GiswZMsWNVCa0K5keRS_3xld-fr_NODaj60HW0q7x7D3utN0SllZiSEAPp7Oxt_n7AYf5SqyUAJeeuqG1CfxFgVp_VV_QzxAzblzzfzBPzR79Cj7_LY"/>
+</div>
+</div>
+</header>
+<main class="ml-64 pt-24 px-6 lg:px-10 pb-12 min-h-screen">
+<div class="max-w-7xl mx-auto w-full space-y-8">
+<!-- Main Header: Profile Summary -->
+<section class="bg-primary-container/20 rounded-xl p-8 flex flex-col md:flex-row items-center md:items-start gap-8 border border-primary/10">
+<div class="relative">
+<img data-bind="userAvatar" class="w-32 h-32 rounded-full object-cover ring-4 ring-white shadow-lg" data-alt="A large, high-resolution circular profile portrait of Elena Rossi. She is a woman in her 40s with expressive brown eyes and an approachable, professional demeanor. She is photographed in a bright, natural-light studio with soft earth-toned accents. The image conveys trustworthiness, community leadership, and warm human connection within a modern organic financial context." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDWibCTkC82d6A1UW-NownfpM4_OuFoI3er5cogQDjj1ui9hfomt1gUcU-hI2pptIcSccJ1IoOMobYOmH0_ZZJzyr_6cJ1WOxWEr1b2kTmv71BPsxIrZ1lRlHeQQIsgvroRkdfR2jfaFCs1UVAFeCgsY6w0rFpocQCXLg0crjxWRCmwzcZ8s8srQCMin0v0P4JH3JyNc27NzRLOMb3p5-3KEIPgPNl1N9GNTa_qRHMR32Fhycx4qY3HZiZIJi66J14VZPb2QAh-3Hw"/>
+<button id="avatar-edit-btn" title="Changer la photo" type="button" class="absolute bottom-1 right-1 bg-primary text-on-primary p-2 rounded-full shadow-md hover:opacity-90 transition active:scale-95">
+<span translate="no" class="material-symbols-outlined text-sm">photo_camera</span>
+</button>
+<input id="avatar-input" type="file" accept="image/png,image/jpeg,image/webp" class="hidden"/>
+</div>
+<div class="text-center md:text-left flex-1">
+<div class="flex flex-col md:flex-row md:items-center gap-2 mb-1">
+<h2 class="text-3xl font-bold text-on-background" data-bind="userName">—</h2>
+<span class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-bold bg-primary text-on-primary md:ml-2 w-fit mx-auto md:mx-0" data-bind="userRole">—</span>
+</div>
+<p class="text-on-surface-variant mb-4 font-body" data-bind="memberSince">—</p>
+<div class="flex flex-wrap justify-center md:justify-start gap-3">
+<button id="edit-profile-btn" class="bg-primary text-on-primary px-6 py-2 rounded-lg font-bold text-sm flex items-center gap-2 hover:shadow-md transition-all active:scale-95">
+<span translate="no" class="material-symbols-outlined text-sm">edit</span>Modifier le profil</button>
+<button id="share-profile-btn" class="bg-surface border border-outline-variant px-6 py-2 rounded-lg font-bold text-sm text-primary hover:bg-surface-container transition-all active:scale-95">Partager le profil</button>
+</div>
+</div>
+</section>
+<!-- Key Metrics Row (Bento Style) -->
+<section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+<!-- Reliability Score -->
+<div class="bg-surface-container rounded-xl p-6 flex flex-col items-center justify-center text-center space-y-2 border border-outline-variant/10 shadow-sm">
+<span class="text-xs uppercase tracking-wider font-bold text-on-surface-variant opacity-60">Score de fiabilité</span>
+<div class="relative w-20 h-20 flex items-center justify-center">
+<svg class="w-full h-full -rotate-90">
+<circle class="text-surface-variant" cx="40" cy="40" fill="transparent" r="36" stroke="currentColor" stroke-width="6"></circle>
+<circle id="profile-gauge" class="text-primary" cx="40" cy="40" fill="transparent" r="36" stroke="currentColor" stroke-dasharray="226.2" stroke-dashoffset="4.5" stroke-linecap="round" stroke-width="6"></circle>
+</svg>
+<span class="absolute text-xl font-bold text-primary" data-bind="reliabScore">—</span>
+</div>
+<span class="px-2 py-1 bg-tertiary-fixed text-on-tertiary-fixed text-[10px] font-extrabold rounded uppercase tracking-tighter" data-bind="reliabLabel">—</span>
+</div>
+<!-- Total Savings -->
+<div class="bg-surface-container rounded-xl p-6 flex flex-col justify-between border border-outline-variant/10 shadow-sm">
+<span class="text-xs uppercase tracking-wider font-bold text-on-surface-variant opacity-60">Épargne totale</span>
+<div>
+<div class="text-2xl font-bold text-on-surface" data-bind="savingsTotal">—</div>
+<div class="flex items-center gap-1 text-primary text-sm font-bold">
+<span translate="no" class="material-symbols-outlined text-xs">savings</span>
+<span class="font-normal opacity-60" data-bind="savingsNote">—</span>
+</div>
+</div>
+</div>
+<!-- Active Contributions -->
+<div class="bg-surface-container rounded-xl p-6 flex flex-col justify-between border border-outline-variant/10 shadow-sm">
+<span class="text-xs uppercase tracking-wider font-bold text-on-surface-variant opacity-60">Cycles actifs</span>
+<div>
+<div class="text-2xl font-bold text-on-surface" data-bind="activeCyclesCount">—</div>
+<div class="text-on-surface-variant text-sm mt-1" data-bind="nextDueNote">—</div>
+</div>
+</div>
+<!-- Impact Score -->
+<div class="bg-surface-container rounded-xl p-6 flex flex-col justify-between border border-outline-variant/10 shadow-sm">
+<span class="text-xs uppercase tracking-wider font-bold text-on-surface-variant opacity-60">Score d'impact</span>
+<div>
+<div class="text-2xl font-bold text-on-surface"><span data-bind="impactScore">—</span><span class="text-lg opacity-40 font-normal">/10</span></div>
+<div class="flex items-center gap-1 text-tertiary text-sm font-bold" data-bind="impactNote">—</div>
+</div>
+</div>
+</section>
+<!-- Main Content Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<!-- Left: My Active Cycles & History -->
+<div class="lg:col-span-2 space-y-8">
+<!-- My Active Cycles -->
+<div>
+<div class="flex justify-between items-end mb-4">
+<h3 class="text-2xl font-bold">Mes cycles actifs</h3>
+<a class="text-primary text-sm font-bold hover:underline" href="#">Tout voir</a>
+</div>
+<div id="profile-cycles" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<p class="text-on-surface-variant text-sm md:col-span-2">Chargement…</p>
+</div>
+</div>
+<!-- Personal Contribution History -->
+<div>
+<h3 class="text-2xl font-bold mb-4">Historique récent</h3>
+<div class="bg-white rounded-xl overflow-hidden shadow-sm border border-outline-variant/10">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low text-on-surface-variant text-xs uppercase tracking-widest font-bold">
+<th class="px-6 py-4">Date</th>
+<th class="px-6 py-4">Montant</th>
+<th class="px-6 py-4">Cycle</th>
+<th class="px-6 py-4">Statut</th>
+</tr>
+</thead>
+<tbody id="profile-history-tbody" class="divide-y divide-outline-variant/20">
+<tr><td colspan="4" class="px-6 py-6 text-center text-on-surface-variant text-sm">Chargement…</td></tr>
+</tbody>
+</table>
+<div class="px-6 py-4 bg-surface-container-lowest text-center">
+<button class="text-primary text-sm font-bold hover:underline">Télécharger le relevé</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Right: Badges & Settings -->
+<div class="space-y-8">
+<!-- Financial Health & Badges -->
+<div class="bg-white rounded-xl p-6 shadow-sm border border-outline-variant/10">
+<h3 class="text-xl font-bold mb-6">Badges financiers</h3>
+<div id="profile-badges" class="grid grid-cols-2 gap-4">
+<p class="text-on-surface-variant text-sm col-span-2">Chargement…</p>
+</div>
+</div>
+<!-- Account Settings & Preferences -->
+<div class="bg-surface-container rounded-xl p-6 border border-outline-variant/10 shadow-sm">
+<h3 class="text-xl font-bold mb-4">Quick Settings</h3>
+<div class="space-y-2">
+<a data-action="edit-profile" class="flex items-center justify-between p-3 rounded-lg bg-white hover:bg-primary-container/10 transition-colors group cursor-pointer">
+<div class="flex items-center gap-3">
+<span translate="no" class="material-symbols-outlined text-primary">person_edit</span>
+<span class="text-sm font-medium">Détails du profil</span>
+</div>
+<span translate="no" class="material-symbols-outlined text-on-surface-variant opacity-30 group-hover:opacity-100">chevron_right</span>
+</a>
+<a data-action="edit-password" class="flex items-center justify-between p-3 rounded-lg bg-white hover:bg-primary-container/10 transition-colors group cursor-pointer">
+<div class="flex items-center gap-3">
+<span translate="no" class="material-symbols-outlined text-primary">lock</span>
+<span class="text-sm font-medium">Confidentialité &amp; Sécurité</span>
+</div>
+<span translate="no" class="material-symbols-outlined text-on-surface-variant opacity-30 group-hover:opacity-100">chevron_right</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer / Responsive Bottom Nav -->
+<footer class="md:hidden sticky bottom-0 bg-surface-container-highest flex justify-around items-center py-3 border-t border-outline-variant/20 z-40">
+<span translate="no" class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span translate="no" class="material-symbols-outlined text-on-surface-variant">group_work</span>
+<div class="bg-primary text-on-primary w-12 h-12 rounded-full flex items-center justify-center -mt-8 shadow-lg">
+<span translate="no" class="material-symbols-outlined">add</span>
+</div>
+<span translate="no" class="material-symbols-outlined text-on-surface-variant">account_balance_wallet</span>
+<span translate="no" class="material-symbols-outlined text-on-surface-variant">settings</span>
+</footer>
+<script src="../assets/js/api/client.js"></script>
+<script src="../assets/js/components/sidebar.js"></script>
+<script src="../assets/js/vendor/jspdf.umd.min.js"></script>
+<script src="../assets/js/image-gen.js"></script>
+<script src="../assets/js/pages/profile.js?v=3"></script>
+<script>
+        // Micro-interaction for page entrance
+        document.addEventListener('DOMContentLoaded', () => {
+            const cards = document.querySelectorAll('section > div, table tr');
+            cards.forEach((card, index) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(10px)';
+                card.style.transition = 'all 0.4s ease-out';
+                setTimeout(() => {
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, 50 * index);
+            });
+        });
+    </script>
+<script src="../assets/js/theme.js"></script>
+<script src="../assets/js/i18n.js"></script>
+<script src="../assets/js/topbar.js"></script>
+<script src="../assets/js/ui-actions.js"></script>
+</body></html>

@@ -1,0 +1,162 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Palette de thème (variables RGB pour le support de l'opacité Tailwind) ─── */
+:root {
+  --color-primary: 74 124 89;
+  --color-on-primary: 255 255 255;
+  --color-primary-container: 120 168 134;
+  --color-on-primary-container: 216 240 222;
+  --color-primary-fixed: 200 232 208;
+  --color-primary-fixed-dim: 142 207 158;
+  --color-on-primary-fixed: 0 33 16;
+  --color-on-primary-fixed-variant: 42 96 56;
+  --color-inverse-primary: 142 207 158;
+  --color-secondary: 107 99 88;
+  --color-on-secondary: 255 255 255;
+  --color-secondary-container: 240 232 219;
+  --color-on-secondary-container: 94 85 72;
+  --color-secondary-fixed: 240 232 219;
+  --color-secondary-fixed-dim: 212 204 191;
+  --color-on-secondary-fixed: 30 26 19;
+  --color-on-secondary-fixed-variant: 74 69 56;
+  --color-tertiary: 112 92 48;
+  --color-on-tertiary: 255 255 255;
+  --color-tertiary-container: 196 166 106;
+  --color-on-tertiary-container: 85 64 32;
+  --color-tertiary-fixed: 248 224 168;
+  --color-tertiary-fixed-dim: 220 196 142;
+  --color-on-tertiary-fixed: 34 26 5;
+  --color-on-tertiary-fixed-variant: 85 64 32;
+  --color-error: 184 50 48;
+  --color-on-error: 255 255 255;
+  --color-error-container: 255 218 216;
+  --color-on-error-container: 105 0 5;
+  --color-background: 250 246 240;
+  --color-on-background: 46 50 48;
+  --color-surface: 250 246 240;
+  --color-on-surface: 46 50 48;
+  --color-surface-dim: 219 215 207;
+  --color-surface-bright: 250 246 240;
+  --color-surface-container-lowest: 255 255 255;
+  --color-surface-container-low: 245 241 234;
+  --color-surface-container: 240 236 228;
+  --color-surface-container-high: 234 230 222;
+  --color-surface-container-highest: 228 224 216;
+  --color-on-surface-variant: 74 78 74;
+  --color-surface-variant: 228 224 216;
+  --color-surface-tint: 74 124 89;
+  --color-outline: 116 121 110;
+  --color-outline-variant: 196 200 188;
+  --color-inverse-surface: 46 50 48;
+  --color-inverse-on-surface: 245 240 232;
+}
+
+.dark {
+  --color-primary: 142 207 158;
+  --color-on-primary: 0 57 29;
+  --color-primary-container: 42 96 56;
+  --color-on-primary-container: 216 240 222;
+  --color-primary-fixed: 200 232 208;
+  --color-primary-fixed-dim: 142 207 158;
+  --color-on-primary-fixed: 0 33 16;
+  --color-on-primary-fixed-variant: 42 96 56;
+  --color-inverse-primary: 74 124 89;
+  --color-secondary: 212 204 191;
+  --color-on-secondary: 51 46 36;
+  --color-secondary-container: 74 69 56;
+  --color-on-secondary-container: 240 232 219;
+  --color-secondary-fixed: 240 232 219;
+  --color-secondary-fixed-dim: 212 204 191;
+  --color-on-secondary-fixed: 30 26 19;
+  --color-on-secondary-fixed-variant: 74 69 56;
+  --color-tertiary: 220 196 142;
+  --color-on-tertiary: 60 45 8;
+  --color-tertiary-container: 85 64 32;
+  --color-on-tertiary-container: 248 224 168;
+  --color-tertiary-fixed: 248 224 168;
+  --color-tertiary-fixed-dim: 220 196 142;
+  --color-on-tertiary-fixed: 34 26 5;
+  --color-on-tertiary-fixed-variant: 85 64 32;
+  --color-error: 255 180 171;
+  --color-on-error: 105 0 5;
+  --color-error-container: 147 0 10;
+  --color-on-error-container: 255 218 216;
+  --color-background: 17 20 15;
+  --color-on-background: 225 227 218;
+  --color-surface: 17 20 15;
+  --color-on-surface: 225 227 218;
+  --color-surface-dim: 17 20 15;
+  --color-surface-bright: 55 59 52;
+  --color-surface-container-lowest: 12 15 10;
+  --color-surface-container-low: 25 29 23;
+  --color-surface-container: 29 33 27;
+  --color-surface-container-high: 39 43 37;
+  --color-surface-container-highest: 50 54 48;
+  --color-on-surface-variant: 196 200 188;
+  --color-surface-variant: 68 72 63;
+  --color-surface-tint: 142 207 158;
+  --color-outline: 142 146 133;
+  --color-outline-variant: 68 72 63;
+  --color-inverse-surface: 225 227 218;
+  --color-inverse-on-surface: 46 50 48;
+}
+
+/* Les cartes en blanc dur des maquettes suivent le thème en mode sombre */
+.dark .bg-white { background-color: rgb(var(--color-surface-container)); }
+
+/* Neutralise les fonds clairs codés en dur (styles inline de certaines maquettes) */
+.dark body {
+  background-color: rgb(var(--color-background)) !important;
+  color: rgb(var(--color-on-background));
+}
+body { transition: background-color 0.3s ease, color 0.3s ease; }
+
+/* ─── Sidebar réductible ─── */
+body.sidebar-collapsed terra-sidebar aside { width: 5rem; }
+body.sidebar-collapsed .sb-label { display: none !important; }
+body.sidebar-collapsed terra-sidebar nav a,
+body.sidebar-collapsed terra-sidebar [data-action='new-cycle'],
+body.sidebar-collapsed terra-sidebar .pt-2 a { justify-content: center; }
+body.sidebar-collapsed main { margin-left: 5rem !important; }
+body.sidebar-collapsed header.fixed { width: calc(100% - 5rem) !important; }
+
+/* Polices de la charte */
+@layer base {
+  body {
+    font-family: 'Nunito Sans', sans-serif;
+  }
+  h1, h2, h3, .font-headline {
+    font-family: 'Literata', serif;
+  }
+}
+
+/* Utilitaires partagés (ex-theme.css / styles inline des maquettes) */
+.material-symbols-outlined {
+  font-family: 'Material Symbols Outlined';
+  font-weight: normal;
+  font-style: normal;
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  display: inline-block;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  vertical-align: middle;
+  -webkit-font-feature-settings: 'liga';
+  font-feature-settings: 'liga';
+  -webkit-font-smoothing: antialiased;
+}
+.soft-shadow {
+  box-shadow: 0 4px 20px rgba(46, 50, 48, 0.06);
+}
+.glass-card {
+  background: rgba(255, 255, 255, 0.4);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+.scrollbar-hide::-webkit-scrollbar { display: none; }
+.scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
